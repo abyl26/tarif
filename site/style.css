@@ -1,0 +1,88 @@
+:root {
+  --paper: #F4F6F1;
+  --ink: #1E2A28;
+  --muted: #5E6B67;
+  --line: #D5DBD3;
+  --signal: #E8B10C;
+  --win: #1E7A55;
+  font-family: "Onest", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 680px; margin: 0 auto; padding: 32px 20px 64px; }
+
+.brand { font-weight: 800; font-size: 15px; margin: 0 0 28px; }
+h1 { font-size: clamp(30px, 7vw, 44px); line-height: 1.08; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.02em; }
+.lead { font-size: 18px; line-height: 1.5; color: var(--muted); margin: 0 0 32px; max-width: 34em; }
+
+fieldset { border: 0; padding: 0; margin: 0 0 26px; }
+legend { font-weight: 600; font-size: 16px; margin-bottom: 12px; }
+
+/* Выбор в виде столбиков сигнала: чем больше нужно, тем выше столбик. */
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 104px; }
+.bars label { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer; }
+.bars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bars span {
+  display: flex; align-items: flex-end; justify-content: center;
+  width: 100%; padding: 0 2px 8px;
+  background: #E3E8E1; border-radius: 6px 6px 2px 2px;
+  font-size: 14px; font-weight: 600; text-align: center; line-height: 1.15;
+  transition: background-color .15s;
+}
+.bars label:nth-child(1) span { height: 38%; }
+.bars label:nth-child(2) span { height: 50%; }
+.bars label:nth-child(3) span { height: 62%; }
+.bars label:nth-child(4) span { height: 74%; }
+.bars label:nth-child(5) span { height: 87%; }
+.bars label:nth-child(6) span { height: 100%; }
+.bars label.on span { background: var(--signal); }
+.bars label:hover span { background: #D6DDD3; }
+.bars label.on:hover span { background: #D9A40A; }
+.bars input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.check { display: inline-flex; gap: 10px; align-items: center; font-size: 15px; color: var(--muted); cursor: pointer; }
+.check input { width: 18px; height: 18px; accent-color: var(--win); }
+
+#result { margin: 36px 0 56px; }
+.best { border-top: 4px solid var(--win); padding-top: 18px; }
+.best .label { color: var(--win); font-weight: 600; margin: 0 0 6px; }
+.best .price { font-size: clamp(48px, 13vw, 72px); font-weight: 800; line-height: 1; margin: 0; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.best .price small { font-size: 18px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.best .who { font-size: 22px; font-weight: 600; margin: 10px 0 6px; }
+.best .what { color: var(--muted); margin: 0 0 10px; line-height: 1.5; }
+.best a, .others a { color: var(--ink); font-weight: 600; }
+.notes { margin: 0 0 12px; padding: 0; list-style: none; font-size: 14px; color: var(--muted); }
+.notes li::before { content: "• "; }
+
+.others { margin-top: 28px; }
+.others h3 { font-size: 16px; margin: 0 0 8px; }
+.others ol { list-style: none; margin: 0; padding: 0; }
+.others li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.others .n { font-weight: 600; }
+.others .d { grid-column: 1; color: var(--muted); font-size: 14px; }
+.others .p { grid-row: 1 / span 2; grid-column: 2; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.others .p span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.empty { font-size: 18px; line-height: 1.5; }
+
+.all h2 { font-size: 22px; margin: 0 0 6px; }
+.hint { color: var(--muted); font-size: 14px; line-height: 1.5; margin: 0 0 14px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th, td { text-align: left; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+tr.op th { padding-top: 22px; font-size: 17px; border-bottom: 2px solid var(--ink); }
+tbody th { font-weight: 600; }
+tbody th a { color: var(--ink); }
+.note { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; padding-right: 0; }
+
+footer { margin-top: 48px; font-size: 14px; color: var(--muted); line-height: 1.55; }
+
+@media (max-width: 420px) {
+  .bars { gap: 4px; height: 92px; }
+  .bars span { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

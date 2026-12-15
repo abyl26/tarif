@@ -1,0 +1,62 @@
+import json
+import math
+import unittest
+from pathlib import Path
+
+import operators as o
+
+F = Path(__file__).parent / "fixtures"
+
+
+def read(name):
+    return (F / name).read_text(encoding="utf-8")
+
+
+def by_name(tariffs):
+    return {t.name: t for t in tariffs}
+
+
+class ParseTest(unittest.TestCase):
+    def test_kcell(self):
+        t = by_name(o.parse_kcell_like(json.loads(read("kcell.json")), "Kcell", "www.kcell.kz"))
+        self.assertEqual(set(t), {"Samgau 5999", "Samgau 7999", "Samgau 12999"})
+        s = t["Samgau 5999"]
+        self.assertEqual((s.price, s.gb, s.minutes, s.onnet_unlimited), (5999, 20, 100, True))
+        self.assertEqual(t["Samgau 12999"].gb, math.inf)
+
+    def test_activ_skips_family_home_devices(self):
+        t = by_name(o.parse_kcell_like(json.loads(read("activ.json")), "activ", "www.activ.kz"))
+        self.assertIn("Лучше за 4990", t)
+        self.assertFalse(any(n.startswith(("Семейн", "Оптимальн", "M2M", "Aulet")) for n in t))
+        self.assertTrue(t["Студент"].special)
+        self.assertFalse(t["Лучше за 6990"].special)
+        self.assertEqual(t["Лучше за 6990"].gb, math.inf)
+
+    def test_tele2(self):
+        t = by_name(o.parse_tele2(read("tele2.html")))
+        self.assertEqual(t["Безлимит для всех"].price, 5990)
+        self.assertEqual(t["Безлимит по полной"].minutes, 250)
+        self.assertIn("Только для новых пользователей", t["Безлимит для всех"].notes)
+
+    def test_altel(self):
+        t = by_name(o.parse_altel(read("altel.html")))
+        self.assertEqual(set(t), {"Еркін", "Еркін+", "Еркін Бар", "Білім", "Льготный"})
+        e = t["Еркін"]
+        self.assertEqual((e.price, e.gb, e.minutes), (4490, 25, 100))
+        self.assertEqual(t["Еркін Бар"].gb, math.inf)
+
+    def test_beeline(self):
+        t = by_name(o.parse_beeline(read("beeline.html")))
+        self.assertFalse(any("Семья" in n for n in t))
+        self.assertEqual(t["Мега за 5999"].gb, 25)
+        self.assertEqual(t["Мега за 7999"].gb, 30)          # 15 ГБ + 15 ГБ по акции
+        self.assertEqual(t["Мега за 9999"].gb, math.inf)
+        self.assertTrue(t["Мега+ Социальный"].special)
+
+    def test_json_has_no_infinity(self):
+        t = o.parse_tele2(read("tele2.html"))[0]
+        json.dumps(t.to_json(), allow_nan=False)
+
+
+if __name__ == "__main__":
+    unittest.main()

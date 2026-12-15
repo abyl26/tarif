@@ -1,0 +1,104 @@
+"""Собирает тарифы и готовит сайт в папке site/.
+
+Запуск: py build_site.py
+- site/data.json — все тарифы для поиска на странице;
+- в site/index.html вписывается таблица всех тарифов обычным текстом (для Google);
+- site/sitemap.xml.
+Если какой-то оператор не ответил, его тарифы берутся из прошлой сборки,
+чтобы на сайте не пропадал целый оператор.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from html import escape
+from pathlib import Path
+
+import operators as op
+
+SITE = Path(__file__).parent / "site"
+SITE_URL = "https://abyl26.github.io/tarif/"
+ALMATY = timezone(timedelta(hours=5))
+ORDER = ["Beeline", "Kcell", "activ", "Tele2", "Altel"]
+
+
+def fmt_price(n: int) -> str:
+    return f"{n:,}".replace(",", " ") + " ₸"
+
+
+def fmt_amount(v, unit: str) -> str:
+    if v in (None, "inf") or (isinstance(v, float) and math.isinf(v)):
+        return "безлимит" if v not in (None,) else "—"
+    v = float(v)
+    return (f"{int(v)}" if v.is_integer() else f"{v:g}") + f" {unit}"
+
+
+def render_table(tariffs: list[dict]) -> str:
+    rows = []
+    for operator in ORDER:
+        group = sorted((t for t in tariffs if t["operator"] == operator), key=lambda t: t["price"])
+        if not group:
+            continue
+        rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">{escape(operator)}</th></tr>')
+        for t in group:
+            note = f'<span class="note">{escape("; ".join(t["notes"]))}</span>' if t["notes"] else ""
+            rows.append(
+                "<tr>"
+                f'<th scope="row"><a href="{escape(t["url"])}" rel="nofollow noopener" target="_blank">{escape(t["name"])}</a>{note}</th>'
+                f'<td>{fmt_amount(t["gb"], "ГБ")}</td>'
+                f'<td>{fmt_amount(t["minutes"], "мин")}</td>'
+                f'<td class="num">{fmt_price(t["price"])}</td>'
+                "</tr>"
+            )
+    return "\n".join(rows)
+
+
+def fill(html: str, marker: str, content: str) -> str:
+    return re.sub(rf"(<!--{marker}-->).*?(<!--/{marker}-->)",
+                  lambda m: m.group(1) + content + m.group(2), html, flags=re.S)
+
+
+def merge_with_old(new: list[dict], errors: dict[str, str]) -> list[dict]:
+    old_file = SITE / "data.json"
+    if not errors or not old_file.exists():
+        return new
+    old = json.loads(old_file.read_text(encoding="utf-8")).get("tariffs", [])
+    return new + [t for t in old if t["operator"] in errors]
+
+
+def main() -> int:
+    tariffs, errors = op.collect()
+    data = merge_with_old([t.to_json() for t in tariffs], errors)
+    for name, err in errors.items():
+        print(f"ВНИМАНИЕ: {name} — {err}", file=sys.stderr)
+    if not data:
+        print("Не собрано ни одного тарифа — сайт не обновляю", file=sys.stderr)
+        return 1
+
+    now = datetime.now(ALMATY)
+    updated = now.strftime("%d.%m.%Y %H:%M")
+    (SITE / "data.json").write_text(json.dumps(
+        {"updated": updated, "tariffs": data, "stale": sorted(errors)},
+        ensure_ascii=False, allow_nan=False, indent=1), encoding="utf-8")
+
+    index = SITE / "index.html"
+    html = index.read_text(encoding="utf-8")
+    html = fill(html, "TABLE", "\n" + render_table(data) + "\n")
+    html = fill(html, "UPDATED", updated)
+    html = fill(html, "COUNT", str(len(data)))
+    index.write_text(html, encoding="utf-8")
+
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"  <url><loc>{SITE_URL}</loc><lastmod>{now.date().isoformat()}</lastmod>"
+        "<changefreq>daily</changefreq></url>\n</urlset>\n", encoding="utf-8")
+    print(f"Готово: {len(data)} тарифов, обновлено {updated}" + (f", из прошлой сборки: {', '.join(errors)}" if errors else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

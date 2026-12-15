@@ -1,0 +1,280 @@
+{
+ "updated": "15.12.2026 21:35",
+ "tariffs": [
+  {
+   "operator": "Kcell",
+   "name": "Samgau 5999",
+   "price": 5999,
+   "gb": 20.0,
+   "minutes": 100.0,
+   "onnet_unlimited": true,
+   "url": "https://www.kcell.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "Kcell",
+   "name": "Samgau 12999",
+   "price": 12999,
+   "gb": "inf",
+   "minutes": 350.0,
+   "onnet_unlimited": true,
+   "url": "https://www.kcell.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "Kcell",
+   "name": "Samgau 7999",
+   "price": 7999,
+   "gb": 50.0,
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://www.kcell.kz/ru/tariffs",
+   "notes": [
+    "Безлимит в 5G"
+   ],
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Лучше за 9990",
+   "price": 9990,
+   "gb": "inf",
+   "minutes": 300.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Лучше за 6990",
+   "price": 6990,
+   "gb": "inf",
+   "minutes": 200.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Лучше за 4990",
+   "price": 4990,
+   "gb": 20.0,
+   "minutes": 100.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Социальный",
+   "price": 1790,
+   "gb": 10.0,
+   "minutes": 100.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Только для льготных категорий"
+   ],
+   "special": true
+  },
+  {
+   "operator": "activ",
+   "name": "Алло",
+   "price": 2490,
+   "gb": null,
+   "minutes": 110.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Студент",
+   "price": 2990,
+   "gb": 25.0,
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Молодёжный: есть ограничения по возрасту"
+   ],
+   "special": true
+  },
+  {
+   "operator": "activ",
+   "name": "Имба Junior",
+   "price": 4990,
+   "gb": 20.0,
+   "minutes": 30.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Безлимит в 5G",
+    "Молодёжный: есть ограничения по возрасту"
+   ],
+   "special": true
+  },
+  {
+   "operator": "Tele2",
+   "name": "Безлимит по полной",
+   "price": 7990,
+   "gb": "inf",
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://tele2.kz/tariffs",
+   "notes": [
+    "Полная скорость до 200 ГБ",
+    "Только для новых пользователей",
+    "Цена не изменится до 2028 года"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Tele2",
+   "name": "Безлимит для всех",
+   "price": 5990,
+   "gb": "inf",
+   "minutes": 100.0,
+   "onnet_unlimited": true,
+   "url": "https://tele2.kz/tariffs",
+   "notes": [
+    "Полная скорость до 200 ГБ",
+    "Только для новых пользователей",
+    "Цена не изменится до 2028 года"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Altel",
+   "name": "Еркін",
+   "price": 4490,
+   "gb": 25.0,
+   "minutes": 100.0,
+   "onnet_unlimited": true,
+   "url": "https://altel.kz/new/tariffs/tariff_smart",
+   "notes": [
+    "Безлимит в 5G"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Altel",
+   "name": "Еркін+",
+   "price": 5490,
+   "gb": 40.0,
+   "minutes": 200.0,
+   "onnet_unlimited": true,
+   "url": "https://altel.kz/new/tariffs/tariff_smart",
+   "notes": [
+    "Безлимит в 5G",
+    "Безлимит: Instagram, TikTok, WhatsApp, Telegram"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Altel",
+   "name": "Еркін Бар",
+   "price": 6490,
+   "gb": "inf",
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://altel.kz/new/tariffs/tariff_smart",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "Altel",
+   "name": "Білім",
+   "price": 990,
+   "gb": 1.0,
+   "minutes": null,
+   "onnet_unlimited": true,
+   "url": "https://altel.kz/new/tariffs/tariff_smart",
+   "notes": [
+    "Для школьников и студентов"
+   ],
+   "special": true
+  },
+  {
+   "operator": "Altel",
+   "name": "Льготный",
+   "price": 1090,
+   "gb": 7.0,
+   "minutes": 50.0,
+   "onnet_unlimited": true,
+   "url": "https://altel.kz/new/tariffs/tariff_smart",
+   "notes": [
+    "Только для льготных категорий"
+   ],
+   "special": true
+  },
+  {
+   "operator": "Beeline",
+   "name": "Мега за 12999",
+   "price": 12999,
+   "gb": "inf",
+   "minutes": 150.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "Starlink Mobile: связь там, где нет покрытия"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Beeline",
+   "name": "Мега за 9999",
+   "price": 9999,
+   "gb": "inf",
+   "minutes": 120.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [],
+   "special": false
+  },
+  {
+   "operator": "Beeline",
+   "name": "Мега за 7999",
+   "price": 7999,
+   "gb": 30.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "15 ГБ по акции"
+   ],
+   "special": false
+  },
+  {
+   "operator": "Beeline",
+   "name": "Мега+ Социальный",
+   "price": 4390,
+   "gb": 18.0,
+   "minutes": 180.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "Только для льготных категорий"
+   ],
+   "special": true
+  },
+  {
+   "operator": "Beeline",
+   "name": "Мега за 5999",
+   "price": 5999,
+   "gb": 25.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [],
+   "special": false
+  }
+ ],
+ "stale": []
+}
