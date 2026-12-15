@@ -53,6 +53,14 @@ class ParseTest(unittest.TestCase):
         self.assertEqual(t["Мега за 9999"].gb, math.inf)
         self.assertTrue(t["Мега+ Социальный"].special)
 
+    def test_izi_combines_packages(self):
+        t = by_name(o.parse_izi(read("izi.html")))
+        self.assertEqual(len(t), 16)                       # 4 пакета интернета × (без минут + 3 пакета)
+        c = t["Конструктор 25 ГБ + 100 мин"]
+        self.assertEqual((c.price, c.gb, c.minutes, c.in_table), (4690 + 990, 25, 100, False))
+        self.assertTrue(t["Конструктор 12 ГБ"].in_table)
+        self.assertEqual(t["Конструктор 12 ГБ"].price, 3490)
+
     def test_json_has_no_infinity(self):
         t = o.parse_tele2(read("tele2.html"))[0]
         json.dumps(t.to_json(), allow_nan=False)

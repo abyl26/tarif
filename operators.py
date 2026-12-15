@@ -30,6 +30,7 @@ class Tariff:
     onnet_unlimited: bool           # безлимит внутри своей сети
     url: str
     notes: list[str] = field(default_factory=list)
+    in_table: bool = True           # False — вариант конструктора, только для подбора
 
     def __post_init__(self):
         self.name = re.sub(r"\s+", " ", self.name.replace("\u00a0", " ")).strip()
@@ -312,6 +313,44 @@ def parse_beeline(html: str) -> list[Tariff]:
     return out
 
 
+# ---------------- izi ----------------
+# Конструктор: пакеты интернета и минут покупаются отдельно и не сгорают.
+# Данные лежат в потоке Next.js (self.__next_f.push) как JSON-объекты пакетов.
+
+IZI_URL = "https://izi.me/kz/ru"
+
+
+def izi_packages(html: str) -> list[dict]:
+    flight = "".join(json.loads(m.group(1)) for m in
+                     re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html))
+    dec, out, seen = json.JSONDecoder(), [], set()
+    for m in re.finditer(r'\{"id":"[A-Z0-9_]+","name":\{"ru"', flight):
+        try:
+            o, _ = dec.raw_decode(flight, m.start())
+        except ValueError:
+            continue
+        if "charge" in o and o["id"] not in seen:
+            seen.add(o["id"])
+            out.append(o)
+    return out
+
+
+def parse_izi(html: str) -> list[Tariff]:
+    packs = [p for p in izi_packages(html) if p.get("priceId") == "OneTimeCharge" and p.get("charge")]
+    nets = [p for p in packs if p.get("volumeUnit") == "gb"]
+    voices = [None] + [p for p in packs if p.get("volumeUnit") == "min"]
+    out = []
+    for n in sorted(nets, key=lambda p: p["volume"]):
+        for v in voices:
+            name = f"Конструктор {n['volume']} ГБ" + (f" + {v['volume']} мин" if v else "")
+            notes = ["Пакеты не сгорают: докупаете, когда закончатся"]
+            if not v:
+                notes.append("Звонки без пакета — 18 ₸/мин")
+            out.append(Tariff("izi", name, n["charge"] + (v["charge"] if v else 0), float(n["volume"]),
+                              float(v["volume"]) if v else None, False, IZI_URL, notes, in_table=v is None))
+    return out
+
+
 # ---------------- всё вместе ----------------
 
 SOURCES = {
@@ -320,6 +359,7 @@ SOURCES = {
     "Tele2": lambda: parse_tele2(http("https://tele2.kz/tariffs")),
     "Altel": lambda: parse_altel(http("https://altel.kz/new/tariffs/tariff_smart")),
     "Beeline": lambda: parse_beeline(http("https://beeline.kz/ru/products/tariffs")),
+    "izi": lambda: parse_izi(http(IZI_URL)),
 }
 
 

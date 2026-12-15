@@ -22,7 +22,7 @@ import operators as op
 SITE = Path(__file__).parent / "site"
 SITE_URL = "https://abyl26.github.io/tarif/"
 ALMATY = timezone(timedelta(hours=5))
-ORDER = ["Beeline", "Kcell", "activ", "Tele2", "Altel"]
+ORDER = ["Beeline", "Kcell", "activ", "Tele2", "Altel", "izi"]
 
 
 def fmt_price(n: int) -> str:
@@ -39,7 +39,8 @@ def fmt_amount(v, unit: str) -> str:
 def render_table(tariffs: list[dict]) -> str:
     rows = []
     for operator in ORDER:
-        group = sorted((t for t in tariffs if t["operator"] == operator), key=lambda t: t["price"])
+        group = sorted((t for t in tariffs if t["operator"] == operator and t.get("in_table", True)),
+                       key=lambda t: t["price"])
         if not group:
             continue
         rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">{escape(operator)}</th></tr>')
@@ -88,7 +89,7 @@ def main() -> int:
     html = index.read_text(encoding="utf-8")
     html = fill(html, "TABLE", "\n" + render_table(data) + "\n")
     html = fill(html, "UPDATED", updated)
-    html = fill(html, "COUNT", str(len(data)))
+    html = fill(html, "COUNT", str(sum(1 for t in data if t.get("in_table", True))))
     index.write_text(html, encoding="utf-8")
 
     (SITE / "sitemap.xml").write_text(

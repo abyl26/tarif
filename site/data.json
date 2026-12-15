@@ -1,5 +1,5 @@
 {
- "updated": "15.12.2026 21:35",
+ "updated": "15.12.2026 21:38",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -10,6 +10,7 @@
    "onnet_unlimited": true,
    "url": "https://www.kcell.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -21,6 +22,7 @@
    "onnet_unlimited": true,
    "url": "https://www.kcell.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -34,6 +36,7 @@
    "notes": [
     "Безлимит в 5G"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -45,6 +48,7 @@
    "onnet_unlimited": true,
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -56,6 +60,7 @@
    "onnet_unlimited": true,
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -67,6 +72,7 @@
    "onnet_unlimited": true,
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -80,6 +86,7 @@
    "notes": [
     "Только для льготных категорий"
    ],
+   "in_table": true,
    "special": true
   },
   {
@@ -91,20 +98,8 @@
    "onnet_unlimited": true,
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
-  },
-  {
-   "operator": "activ",
-   "name": "Студент",
-   "price": 2990,
-   "gb": 25.0,
-   "minutes": 250.0,
-   "onnet_unlimited": true,
-   "url": "https://www.activ.kz/ru/tariffs",
-   "notes": [
-    "Молодёжный: есть ограничения по возрасту"
-   ],
-   "special": true
   },
   {
    "operator": "activ",
@@ -118,6 +113,21 @@
     "Безлимит в 5G",
     "Молодёжный: есть ограничения по возрасту"
    ],
+   "in_table": true,
+   "special": true
+  },
+  {
+   "operator": "activ",
+   "name": "Студент",
+   "price": 2990,
+   "gb": 25.0,
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Молодёжный: есть ограничения по возрасту"
+   ],
+   "in_table": true,
    "special": true
   },
   {
@@ -133,6 +143,7 @@
     "Только для новых пользователей",
     "Цена не изменится до 2028 года"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -148,6 +159,7 @@
     "Только для новых пользователей",
     "Цена не изменится до 2028 года"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -161,6 +173,7 @@
    "notes": [
     "Безлимит в 5G"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -175,6 +188,7 @@
     "Безлимит в 5G",
     "Безлимит: Instagram, TikTok, WhatsApp, Telegram"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -186,6 +200,7 @@
    "onnet_unlimited": true,
    "url": "https://altel.kz/new/tariffs/tariff_smart",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -199,6 +214,7 @@
    "notes": [
     "Для школьников и студентов"
    ],
+   "in_table": true,
    "special": true
   },
   {
@@ -212,6 +228,7 @@
    "notes": [
     "Только для льготных категорий"
    ],
+   "in_table": true,
    "special": true
   },
   {
@@ -225,6 +242,7 @@
    "notes": [
     "Starlink Mobile: связь там, где нет покрытия"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -236,6 +254,7 @@
    "onnet_unlimited": false,
    "url": "https://beeline.kz/ru/products/tariffs",
    "notes": [],
+   "in_table": true,
    "special": false
   },
   {
@@ -249,6 +268,7 @@
    "notes": [
     "15 ГБ по акции"
    ],
+   "in_table": true,
    "special": false
   },
   {
@@ -262,6 +282,7 @@
    "notes": [
     "Только для льготных категорий"
    ],
+   "in_table": true,
    "special": true
   },
   {
@@ -273,6 +294,235 @@
    "onnet_unlimited": false,
    "url": "https://beeline.kz/ru/products/tariffs",
    "notes": [],
+   "in_table": true,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 12 ГБ",
+   "price": 3490,
+   "gb": 12.0,
+   "minutes": null,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся",
+    "Звонки без пакета — 18 ₸/мин"
+   ],
+   "in_table": true,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 12 ГБ + 100 мин",
+   "price": 4480,
+   "gb": 12.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 12 ГБ + 200 мин",
+   "price": 4880,
+   "gb": 12.0,
+   "minutes": 200.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 12 ГБ + 300 мин",
+   "price": 5080,
+   "gb": 12.0,
+   "minutes": 300.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 25 ГБ",
+   "price": 4690,
+   "gb": 25.0,
+   "minutes": null,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся",
+    "Звонки без пакета — 18 ₸/мин"
+   ],
+   "in_table": true,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 25 ГБ + 100 мин",
+   "price": 5680,
+   "gb": 25.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 25 ГБ + 200 мин",
+   "price": 6080,
+   "gb": 25.0,
+   "minutes": 200.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 25 ГБ + 300 мин",
+   "price": 6280,
+   "gb": 25.0,
+   "minutes": 300.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 32 ГБ",
+   "price": 4990,
+   "gb": 32.0,
+   "minutes": null,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся",
+    "Звонки без пакета — 18 ₸/мин"
+   ],
+   "in_table": true,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 32 ГБ + 100 мин",
+   "price": 5980,
+   "gb": 32.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 32 ГБ + 200 мин",
+   "price": 6380,
+   "gb": 32.0,
+   "minutes": 200.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 32 ГБ + 300 мин",
+   "price": 6580,
+   "gb": 32.0,
+   "minutes": 300.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 50 ГБ",
+   "price": 7190,
+   "gb": 50.0,
+   "minutes": null,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся",
+    "Звонки без пакета — 18 ₸/мин"
+   ],
+   "in_table": true,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 50 ГБ + 100 мин",
+   "price": 8180,
+   "gb": 50.0,
+   "minutes": 100.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 50 ГБ + 200 мин",
+   "price": 8580,
+   "gb": 50.0,
+   "minutes": 200.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "Конструктор 50 ГБ + 300 мин",
+   "price": 8780,
+   "gb": 50.0,
+   "minutes": 300.0,
+   "onnet_unlimited": false,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Пакеты не сгорают: докупаете, когда закончатся"
+   ],
+   "in_table": false,
    "special": false
   }
  ],

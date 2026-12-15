@@ -3,7 +3,7 @@
 Сайт: https://abyl26.github.io/tarif/
 
 Человек отмечает, сколько ему нужно интернета и минут, а сайт показывает самый дешёвый
-тариф для смартфона у Beeline, Kcell, activ, Tele2 и Altel.
+тариф для смартфона у Beeline, Kcell, activ, Tele2, Altel и izi.
 
 ## Как это устроено
 
