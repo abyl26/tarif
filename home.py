@@ -17,7 +17,6 @@ BEELINE_HOME = "https://beeline.kz/ru/internet-home-tv-mobile"
 ACTIV_TARIFFS = "https://www.activ.kz/ru/tariffs"
 ALTEL_ROUTERS = "https://altel.kz/new/tariffs/routers"
 ALMA_URL = "https://alma.plus/tariffs/combo/"
-TTC_URL = "https://ttc.kz/ru/b2c/"
 
 
 @dataclass
@@ -296,70 +295,12 @@ def parse_alma(next_data: dict) -> list[HomeOffer]:
     return out
 
 
-# ---------------- Transtelecom ----------------
-# Вкладки FTTB / ADSL / GPON; у каждого тарифа цена без контракта и цены с контрактом на 1–3 года.
-
-TTC_TECH = {"FTTB": "fiber", "GPON": "fiber", "ADSL": "adsl"}
-
-
-def parse_ttc(html: str) -> list[HomeOffer]:
-    out = []
-    for main in (2, 3):  # пакеты и «только интернет»
-        for sub, tech in ((2, "FTTB"), (3, "ADSL"), (4, "GPON")):
-            i = html.find(f'id="tariffs-tab-{main}-{sub}"')
-            if i < 0:
-                continue
-            j = html.find('id="tariffs-tab-', i + 20)
-            lines = page_text(html[i:j if j > 0 else None])
-            block = []
-            for s in lines:
-                if s != "Подключить":
-                    block.append(s)
-                    continue
-                o = _ttc_block(block, tech)
-                if o:
-                    out.append(o)
-                block = []
-    return out
-
-
-def _ttc_block(b: list[str], tech: str) -> HomeOffer | None:
-    text = " ".join(b)
-    m = re.search(r"(\d[\d\s]*)\s*тенге месяц", text)
-    if not m or not re.search(r"Интернет", text):
-        return None
-    price = int(re.sub(r"\D", "", m.group(1)))
-    title = next((s for s in b if s.startswith("TTC BOX")), None)
-    speed = _speed(text)
-    if title:
-        name = title.replace("В1", "в1") + (f", {speed} Мбит/с" if speed else "")
-    else:
-        name = f"Интернет {speed} Мбит/с" if speed else "Интернет"
-    name = f"{name} ({tech})"
-    notes = []
-    best = re.search(r"На 3 года - (\d+) тг", text)
-    if best:
-        notes.append(f"С контрактом на 3 года — {_money(int(best.group(1)))}/мес")
-    if "Телефон" in text:
-        notes.append("Домашний телефон в комплекте")
-    if tech == "ADSL":
-        notes.append("ADSL: скорость зависит от линии")
-    notes.append("Аренда роутера и ТВ-приставки — по 500 ₸/мес" if "TV" in text else "Аренда роутера 500 ₸/мес")
-    notes.append("Цена и способ подключения зависят от адреса")
-    slow = bool(speed and speed < 10)
-    if slow:
-        notes.insert(0, "Очень низкая скорость — подойдёт только для почты и мессенджеров")
-    return HomeOffer("Transtelecom", name, price, TTC_TECH[tech], speed, TTC_URL,
-                     tv="TV" in text, traffic_gb=None, notes=notes, special=slow)
-
-
 HOME_SOURCES = {
     "Казахтелеком": fetch_kt,
     "Beeline": lambda: parse_beeline_home(http(BEELINE_HOME)),
     "activ": None,   # заполняется в collect_home: берём тот же ответ GraphQL, что и для мобильных
     "Altel": lambda: parse_altel_routers(http(ALTEL_ROUTERS)),
     "almaPLUS": lambda: parse_alma(json.loads(re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', http(ALMA_URL), re.S).group(1))),
-    "Transtelecom": lambda: parse_ttc(http(TTC_URL)),
 }
 
 

@@ -46,7 +46,7 @@ function pick(tariffs, need) {
 // Домашний интернет: способ подключения, скорость не ниже нужной, ТВ и
 // мобильная связь, если отмечены. Без указанной скорости тариф подходит,
 // только когда скорость не важна.
-const HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS", "Transtelecom"];
+const HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS"];
 
 function pickHome(offers, need) {
   return offers
@@ -206,7 +206,7 @@ if (typeof module !== "undefined") {
   const NOTE_KIND = [
     ["save", "lSave", /^(Первые|По акции|Цена со скидкой|С контрактом|Без скидки)/],
     ["pay", "lPay", /^(Аренда|Роутер —)/],
-    ["warn", "lWarn", /^(Только|ADSL|Беспроводной|Цена и способ|Очень низкая)/],
+    ["warn", "lWarn", /^(Только|ADSL|Беспроводной)/],
     ["inc", "lInc", /(?:)/],
   ];
   function homeNotes(o) {

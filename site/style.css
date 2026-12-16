@@ -47,7 +47,6 @@ h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.04; font-weight: 800; mar
 [role="tabpanel"][hidden] { display: none; }
 .op-казахтелеком { background: #0072CE; }
 .op-almaplus { background: #00897B; }
-.op-transtelecom { background: #E8590C; }
 
 /* Домашний интернет: карточки вместо таблицы. Сверху название и цена,
    ниже факты-«пилюли», ещё ниже примечания по смыслу: дешевле, доплата, важно, входит. */

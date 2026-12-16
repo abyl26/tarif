@@ -64,16 +64,6 @@ class HomeParseTest(unittest.TestCase):
         self.assertNotIn("Видеонаблюдение", got)                  # доп. услуга, не интернет
         self.assertNotIn("baylan 100", got)                       # без цены на сайте
 
-    def test_ttc(self):
-        got = by_name(h.parse_ttc((FH / "ttc.html").read_text(encoding="utf-8")))
-        o = got["Интернет 100 Мбит/с (GPON)"]
-        self.assertEqual((o.price, o.kind, o.speed), (6000, "fiber", 100))
-        self.assertIn("С контрактом на 3 года — 4 500 ₸/мес", o.notes)
-        self.assertEqual(got["TTC BOX 3в1, 700 Мбит/с (GPON)"].price, 10450)
-        self.assertTrue(got["TTC BOX 2в1, 100 Мбит/с (FTTB)"].tv)
-        self.assertEqual(got["Интернет (ADSL)"].kind, "adsl")
-        self.assertTrue(got["Интернет 1 Мбит/с (ADSL)"].special)  # 1 Мбит/с скрыт по умолчанию
-
     def test_js_pick_home(self):
         offers = [
             {"provider": "Казахтелеком", "price": 5799, "kind": "fiber", "speed": 100, "tv": False, "sims": 0, "special": False},

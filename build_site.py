@@ -60,12 +60,12 @@ def render_table(tariffs: list[dict]) -> str:
     return "\n".join(rows)
 
 
-HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS", "Transtelecom"]
+HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS"]
 KIND = {"fiber": "Оптика", "adsl": "ADSL, телефонный провод", "router": "Роутер с SIM"}
 NOTE_KIND = [  # как в app.js: группы примечаний на карточке
     ("save", "Можно дешевле", r"^(Первые|По акции|Цена со скидкой|С контрактом|Без скидки)"),
     ("pay", "Доплата", r"^(Аренда|Роутер —)"),
-    ("warn", "Важно", r"^(Только|ADSL|Беспроводной|Цена и способ|Очень низкая)"),
+    ("warn", "Важно", r"^(Только|ADSL|Беспроводной)"),
     ("inc", "Входит", r""),
 ]
 
