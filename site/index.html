@@ -15,70 +15,88 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <header class="top">
-    <a class="logo" href="./" aria-label="Арзан, на главную">
+    <a class="logo" href="./" aria-label="Арзан">
       <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="14" width="5" height="8" rx="1.5"/><rect x="7.5" y="9" width="5" height="13" rx="1.5"/><rect x="15" y="4" width="5" height="18" rx="1.5"/><rect x="22.5" y="0" width="5" height="22" rx="1.5" class="off"/></svg>
-      арзан
+      <span data-i18n="logo">арзан</span>
     </a>
-    <span class="by">by Abylai</span>
+    <div class="right">
+      <nav class="lang" aria-label="Язык / Тіл / Language">
+        <button type="button" data-lang="kk" lang="kk">Қаз</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="true">Рус</button>
+        <button type="button" data-lang="en" lang="en">Eng</button>
+      </nav>
+      <span class="by">by Abylai</span>
+    </div>
   </header>
 
   <section class="hero">
-    <h1>Найдите самый дешёвый тариф связи под себя</h1>
-    <p class="lead">Выберите, сколько нужно интернета и минут, и каких операторов сравнивать. Сравниваем <!--COUNT-->26<!--/COUNT--> тарифов шести операторов, цены с их сайтов обновляются каждый день.</p>
+    <h1 data-i18n="h1">Найдите самый дешёвый тариф связи под себя</h1>
+    <p class="lead" data-i18n="lead">Выберите, сколько нужно интернета и минут, что должно быть безлимитным и каких операторов сравнивать. Сравниваем тарифы шести операторов, цены с их сайтов обновляются каждый день.</p>
   </section>
 
-  <form id="pick" aria-label="Что вам нужно">
-    <fieldset>
-      <legend><b>1</b> Интернет в месяц</legend>
-      <div class="chips">
-        <label><input type="radio" name="gb" value="0"><span>Не нужен</span></label>
-        <label><input type="radio" name="gb" value="5"><span>5 ГБ</span></label>
-        <label><input type="radio" name="gb" value="10"><span>10 ГБ</span></label>
-        <label><input type="radio" name="gb" value="20" checked><span>20 ГБ</span></label>
-        <label><input type="radio" name="gb" value="30"><span>30 ГБ</span></label>
-        <label><input type="radio" name="gb" value="50"><span>50 ГБ</span></label>
-        <label><input type="radio" name="gb" value="inf"><span>Безлимит</span></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend><b>2</b> Минуты на другие сети</legend>
-      <div class="chips">
-        <label><input type="radio" name="min" value="0"><span>Не звоню</span></label>
-        <label><input type="radio" name="min" value="50"><span>50 мин</span></label>
-        <label><input type="radio" name="min" value="100" checked><span>100 мин</span></label>
-        <label><input type="radio" name="min" value="200"><span>200 мин</span></label>
-        <label><input type="radio" name="min" value="300"><span>300 мин</span></label>
-      </div>
-      <label class="check"><input type="checkbox" name="onnet"> Нужны безлимитные звонки внутри своей сети</label>
-    </fieldset>
-    <fieldset>
-      <legend><b>3</b> Каких операторов сравнивать</legend>
-      <div class="ops">
-        <label><input type="checkbox" name="op" value="Beeline" checked><span class="badge op-beeline">Beeline</span></label>
-        <label><input type="checkbox" name="op" value="Kcell" checked><span class="badge op-kcell">Kcell</span></label>
-        <label><input type="checkbox" name="op" value="activ" checked><span class="badge op-activ">activ</span></label>
-        <label><input type="checkbox" name="op" value="Tele2" checked><span class="badge op-tele2">Tele2</span></label>
-        <label><input type="checkbox" name="op" value="Altel" checked><span class="badge op-altel">Altel</span></label>
-        <label><input type="checkbox" name="op" value="izi" checked><span class="badge op-izi">izi</span></label>
-      </div>
-      <label class="check"><input type="checkbox" name="special"> Показывать льготные и молодёжные тарифы</label>
-    </fieldset>
-  </form>
+  <div class="layout">
+    <form id="pick" aria-label="Что вам нужно">
+      <fieldset>
+        <legend><b>1</b> <span data-i18n="s1">Интернет в месяц</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="gb" value="0"><span data-i18n="none">Не нужен</span></label>
+          <label><input type="radio" name="gb" value="5"><span data-i18n-gb="5">5 ГБ</span></label>
+          <label><input type="radio" name="gb" value="10"><span data-i18n-gb="10">10 ГБ</span></label>
+          <label><input type="radio" name="gb" value="20" checked><span data-i18n-gb="20">20 ГБ</span></label>
+          <label><input type="radio" name="gb" value="30"><span data-i18n-gb="30">30 ГБ</span></label>
+          <label><input type="radio" name="gb" value="50"><span data-i18n-gb="50">50 ГБ</span></label>
+          <label><input type="radio" name="gb" value="inf"><span data-i18n="unl">Безлимит</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><b>2</b> <span data-i18n="s2">Минуты на другие сети</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="min" value="0"><span data-i18n="nocalls">Не звоню</span></label>
+          <label><input type="radio" name="min" value="50"><span data-i18n-min="50">50 мин</span></label>
+          <label><input type="radio" name="min" value="100" checked><span data-i18n-min="100">100 мин</span></label>
+          <label><input type="radio" name="min" value="200"><span data-i18n-min="200">200 мин</span></label>
+          <label><input type="radio" name="min" value="300"><span data-i18n-min="300">300 мин</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><b>3</b> <span data-i18n="s3">Что должно быть безлимитным</span></legend>
+        <div class="chips multi">
+          <label><input type="checkbox" name="need" value="onnet"><span data-i18n="onnet">Звонки внутри своей сети</span></label>
+          <label><input type="checkbox" name="need" value="messengers"><span data-i18n="messengers">WhatsApp и Telegram</span></label>
+          <label><input type="checkbox" name="need" value="social"><span data-i18n="social">Instagram и TikTok</span></label>
+          <label><input type="checkbox" name="need" value="video"><span data-i18n="video">YouTube</span></label>
+        </div>
+        <p class="hint" data-i18n="s3hint">Можно ничего не выбирать. Если в тарифе этого нет, но можно докупить отдельно, мы прибавим цену.</p>
+      </fieldset>
+      <fieldset>
+        <legend><b>4</b> <span data-i18n="s4">Каких операторов сравнивать</span></legend>
+        <div class="ops">
+          <label><input type="checkbox" name="op" value="Beeline" checked><span class="badge op-beeline">Beeline</span></label>
+          <label><input type="checkbox" name="op" value="Kcell" checked><span class="badge op-kcell">Kcell</span></label>
+          <label><input type="checkbox" name="op" value="activ" checked><span class="badge op-activ">activ</span></label>
+          <label><input type="checkbox" name="op" value="Tele2" checked><span class="badge op-tele2">Tele2</span></label>
+          <label><input type="checkbox" name="op" value="Altel" checked><span class="badge op-altel">Altel</span></label>
+          <label><input type="checkbox" name="op" value="izi" checked><span class="badge op-izi">izi</span></label>
+        </div>
+        <label class="check"><input type="checkbox" name="special"> <span data-i18n="special">Показывать льготные и молодёжные тарифы</span></label>
+      </fieldset>
+    </form>
 
-  <section id="result" aria-live="polite"></section>
+    <section id="result" aria-live="polite"></section>
+  </div>
 
-<section class="all">
-    <h2>Все тарифы для смартфона</h2>
-    <p class="hint">Цены за месяц или 30 дней. Минуты — звонки на номера других операторов. Семейные, домашние тарифы и тарифы для роутеров не сравниваем. У izi нет абонплаты: пакеты интернета и минут покупаются отдельно и не сгорают, в подборе они складываются.</p>
+  <section class="all">
+    <h2 data-i18n="allh">Все тарифы для смартфона</h2>
+    <p class="hint" data-i18n="allhint">Цены за месяц или 30 дней. Минуты — звонки на номера других операторов. Семейные, домашние тарифы и тарифы для роутеров не сравниваем. У izi нет абонплаты: пакеты интернета и минут покупаются отдельно и не сгорают.</p>
     <div class="scroll">
       <table>
-        <thead><tr><th scope="col">Тариф</th><th scope="col">Интернет</th><th scope="col">Минуты</th><th scope="col" class="num">Цена</th></tr></thead>
+        <thead><tr><th scope="col" data-i18n="th1">Тариф</th><th scope="col" data-i18n="th2">Интернет</th><th scope="col" data-i18n="th3">Минуты</th><th scope="col" class="num" data-i18n="th4">Цена</th></tr></thead>
         <tbody id="table"><!--TABLE-->
 <tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-beeline">Beeline</span></th></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега+ Социальный</a><span class="note">Только для льготных категорий</span></th><td>18 ГБ</td><td>180 мин</td><td class="num">4 390 ₸</td></tr>
@@ -115,14 +133,16 @@
 <!--/TABLE--></tbody>
       </table>
     </div>
+    <p class="hint" data-i18n="total">Всего тарифов в таблице: <span id="count"><!--COUNT-->26<!--/COUNT--></span></p>
   </section>
 
   <footer>
-    <p>Цены взяты с сайтов операторов <!--UPDATED-->16.12.2026 17:47<!--/UPDATED--> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
-    <p>Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.</p>
-    <p class="made">Арзан делает <a href="https://github.com/abyl26" rel="noopener" target="_blank">Абылай</a>.</p>
+    <p data-i18n="foot1">Цены взяты с сайтов операторов <span id="updated"><!--UPDATED-->16.12.2026 17:58<!--/UPDATED--></span> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
+    <p data-i18n="foot2">Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.</p>
+    <p class="made"><span data-i18n="made">Арзан делает</span> <a href="https://github.com/abyl26" rel="noopener" target="_blank" data-i18n="author">Абылай</a></p>
   </footer>
 </main>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

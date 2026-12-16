@@ -44,6 +44,8 @@ class ParseTest(unittest.TestCase):
         e = t["Еркін"]
         self.assertEqual((e.price, e.gb, e.minutes), (4490, 25, 100))
         self.assertEqual(t["Еркін Бар"].gb, math.inf)
+        self.assertEqual(t["Еркін+"].apps, ["messengers", "social"])   # безлимит на Instagram, TikTok, WhatsApp, Telegram
+        self.assertEqual(e.apps, [])
 
     def test_beeline(self):
         t = by_name(o.parse_beeline(read("beeline.html")))
@@ -60,6 +62,7 @@ class ParseTest(unittest.TestCase):
         self.assertEqual((c.price, c.gb, c.minutes, c.in_table), (4690 + 990, 25, 100, False))
         self.assertTrue(t["Конструктор 12 ГБ"].in_table)
         self.assertEqual(t["Конструктор 12 ГБ"].price, 3490)
+        self.assertEqual(c.addons, {"onnet": 300, "messengers": 490, "social": 1290, "video": 1590})
 
     def test_json_has_no_infinity(self):
         t = o.parse_tele2(read("tele2.html"))[0]

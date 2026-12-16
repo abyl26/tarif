@@ -20,6 +20,19 @@ INF = math.inf
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/130 Safari/537.36"
 
 
+def app_groups(text: str) -> list[str]:
+    """Какие группы приложений упомянуты в тексте о безлимите."""
+    t = text.lower()
+    out = []
+    if "whatsapp" in t or "telegram" in t:
+        out.append("messengers")
+    if "instagram" in t or "tiktok" in t:
+        out.append("social")
+    if "youtube" in t:
+        out.append("video")
+    return out
+
+
 @dataclass
 class Tariff:
     operator: str
@@ -31,10 +44,15 @@ class Tariff:
     url: str
     notes: list[str] = field(default_factory=list)
     in_table: bool = True           # False — вариант конструктора, только для подбора
+    apps: list[str] = field(default_factory=list)          # безлимитные приложения: messengers, social, video
+    addons: dict[str, int] = field(default_factory=dict)   # что можно докупить за ₸/мес: onnet, messengers, social, video
 
     def __post_init__(self):
         self.name = re.sub(r"\s+", " ", self.name.replace("\u00a0", " ")).strip()
         self.notes = [re.sub(r"\s+", " ", n.replace("\u00a0", " ")).strip() for n in self.notes]
+        if not self.apps:
+            text = " ".join(n for n in self.notes if n.lower().startswith("безлимит:"))
+            self.apps = app_groups(text)
 
     @property
     def special(self) -> bool:
@@ -336,7 +354,17 @@ def izi_packages(html: str) -> list[dict]:
 
 
 def parse_izi(html: str) -> list[Tariff]:
-    packs = [p for p in izi_packages(html) if p.get("priceId") == "OneTimeCharge" and p.get("charge")]
+    all_packs = izi_packages(html)
+    packs = [p for p in all_packs if p.get("priceId") == "OneTimeCharge" and p.get("charge")]
+    addons: dict[str, int] = {}
+    for p in all_packs:
+        if p.get("type") != "UNLIMITED" or not p.get("charge"):
+            continue
+        desc = (p.get("description") or {}).get("ru", "")
+        if "внутри сети" in desc.lower():
+            addons["onnet"] = p["charge"]
+        for g in app_groups(desc):
+            addons[g] = p["charge"]
     nets = [p for p in packs if p.get("volumeUnit") == "gb"]
     voices = [None] + [p for p in packs if p.get("volumeUnit") == "min"]
     out = []
@@ -347,7 +375,8 @@ def parse_izi(html: str) -> list[Tariff]:
             if not v:
                 notes.append("Звонки без пакета — 18 ₸/мин")
             out.append(Tariff("izi", name, n["charge"] + (v["charge"] if v else 0), float(n["volume"]),
-                              float(v["volume"]) if v else None, False, IZI_URL, notes, in_table=v is None))
+                              float(v["volume"]) if v else None, False, IZI_URL, notes, in_table=v is None,
+                              addons=dict(addons)))
     return out
 
 

@@ -1,5 +1,5 @@
 {
- "updated": "16.12.2026 17:47",
+ "updated": "16.12.2026 17:58",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -11,6 +11,8 @@
    "url": "https://www.kcell.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -23,6 +25,8 @@
    "url": "https://www.kcell.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -37,6 +41,8 @@
     "Безлимит в 5G"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -49,6 +55,8 @@
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -61,6 +69,8 @@
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -73,6 +83,8 @@
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -87,6 +99,8 @@
     "Только для льготных категорий"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -99,6 +113,8 @@
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -113,6 +129,8 @@
     "Молодёжный: есть ограничения по возрасту"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -128,6 +146,8 @@
     "Молодёжный: есть ограничения по возрасту"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -144,6 +164,8 @@
     "Цена не изменится до 2028 года"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -160,6 +182,8 @@
     "Цена не изменится до 2028 года"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -174,6 +198,8 @@
     "Безлимит в 5G"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -189,6 +215,11 @@
     "Безлимит: Instagram, TikTok, WhatsApp, Telegram"
    ],
    "in_table": true,
+   "apps": [
+    "messengers",
+    "social"
+   ],
+   "addons": {},
    "special": false
   },
   {
@@ -201,6 +232,8 @@
    "url": "https://altel.kz/new/tariffs/tariff_smart",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -215,6 +248,8 @@
     "Для школьников и студентов"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -229,6 +264,8 @@
     "Только для льготных категорий"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -243,6 +280,8 @@
     "Starlink Mobile: связь там, где нет покрытия"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -255,6 +294,8 @@
    "url": "https://beeline.kz/ru/products/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -269,6 +310,8 @@
     "15 ГБ по акции"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -283,6 +326,8 @@
     "Только для льготных категорий"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": true
   },
   {
@@ -295,6 +340,8 @@
    "url": "https://beeline.kz/ru/products/tariffs",
    "notes": [],
    "in_table": true,
+   "apps": [],
+   "addons": {},
    "special": false
   },
   {
@@ -310,6 +357,13 @@
     "Звонки без пакета — 18 ₸/мин"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -324,6 +378,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -338,6 +399,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -352,6 +420,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -367,6 +442,13 @@
     "Звонки без пакета — 18 ₸/мин"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -381,6 +463,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -395,6 +484,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -409,6 +505,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -424,6 +527,13 @@
     "Звонки без пакета — 18 ₸/мин"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -438,6 +548,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -452,6 +569,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -466,6 +590,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -481,6 +612,13 @@
     "Звонки без пакета — 18 ₸/мин"
    ],
    "in_table": true,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -495,6 +633,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -509,6 +654,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   },
   {
@@ -523,6 +675,13 @@
     "Пакеты не сгорают: докупаете, когда закончатся"
    ],
    "in_table": false,
+   "apps": [],
+   "addons": {
+    "onnet": 300,
+    "social": 1290,
+    "messengers": 490,
+    "video": 1590
+   },
    "special": false
   }
  ],
