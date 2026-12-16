@@ -1,5 +1,5 @@
 {
- "updated": "16.12.2026 17:58",
+ "updated": "16.12.2026 18:05",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -341,6 +341,27 @@
    "notes": [],
    "in_table": true,
    "apps": [],
+   "addons": {},
+   "special": false
+  },
+  {
+   "operator": "izi",
+   "name": "ULTRA BOOST",
+   "price": 3690,
+   "gb": 35.0,
+   "minutes": 200.0,
+   "onnet_unlimited": true,
+   "url": "https://izi.me/kz/ru",
+   "notes": [
+    "Безлимит: Youtube, Twitch, Netflix, Instagram, TikTok, VK, ok.ru, Facebook, Telegram, WhatsApp",
+    "Цена зафиксирована до 4 февраля 2027"
+   ],
+   "in_table": true,
+   "apps": [
+    "messengers",
+    "social",
+    "video"
+   ],
    "addons": {},
    "special": false
   },

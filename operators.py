@@ -338,9 +338,41 @@ def parse_beeline(html: str) -> list[Tariff]:
 IZI_URL = "https://izi.me/kz/ru"
 
 
+def _izi_flight(html: str) -> str:
+    return "".join(json.loads(m.group(1)) for m in
+                   re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html))
+
+
+def izi_offers(html: str) -> list[Tariff]:
+    """Готовые тарифы izi с абонплатой (например, ULTRA BOOST)."""
+    flight = _izi_flight(html)
+    i = flight.find('"standardOffers":')
+    if i < 0:
+        return []
+    offers, _ = json.JSONDecoder().raw_decode(flight, i + len('"standardOffers":'))
+    out = []
+    for o in offers:
+        if o.get("isArchive") or o.get("priceId") != "RegularFee" or not o.get("bundleCharge"):
+            continue
+        b = {x.get("type"): x.get("volume") for x in o.get("bundles", [])}
+        services = " ".join((u.get("description") or {}).get("ru", "") for u in o.get("unlimServices", []))
+        texts = [re.sub(r"<[^>]+>", " ", (a.get("content") or {}).get("ru", "")) for a in o.get("accordions", [])]
+        notes = []
+        apps = next((m.group(1) for t in texts if (m := re.search(r"входят безлимиты на (.+?)\.(?:\s+[А-ЯA-Z]|\s*$)", t))), "")
+        if apps:
+            notes.append(f"Безлимит: {apps.strip()}")
+        fixed = next((m.group(1) for t in texts if (m := re.search(r"зафиксирована до (\d+ \w+ \d{4})", t))), "")
+        if fixed:
+            notes.append(f"Цена зафиксирована до {fixed}")
+        out.append(Tariff("izi", o["name"]["ru"], int(o["bundleCharge"]),
+                          float(b["DATA"]) if b.get("DATA") else None,
+                          float(b["VOICE"]) if b.get("VOICE") else None,
+                          "внутри сети" in services.lower(), IZI_URL, notes))
+    return out
+
+
 def izi_packages(html: str) -> list[dict]:
-    flight = "".join(json.loads(m.group(1)) for m in
-                     re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html))
+    flight = _izi_flight(html)
     dec, out, seen = json.JSONDecoder(), [], set()
     for m in re.finditer(r'\{"id":"[A-Z0-9_]+","name":\{"ru"', flight):
         try:
@@ -377,7 +409,7 @@ def parse_izi(html: str) -> list[Tariff]:
             out.append(Tariff("izi", name, n["charge"] + (v["charge"] if v else 0), float(n["volume"]),
                               float(v["volume"]) if v else None, False, IZI_URL, notes, in_table=v is None,
                               addons=dict(addons)))
-    return out
+    return izi_offers(html) + out
 
 
 # ---------------- всё вместе ----------------

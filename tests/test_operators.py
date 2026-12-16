@@ -57,7 +57,10 @@ class ParseTest(unittest.TestCase):
 
     def test_izi_combines_packages(self):
         t = by_name(o.parse_izi(read("izi.html")))
-        self.assertEqual(len(t), 16)                       # 4 пакета интернета × (без минут + 3 пакета)
+        self.assertEqual(len(t), 17)                       # ULTRA BOOST + 4 пакета интернета × (без минут + 3 пакета)
+        u = t["ULTRA BOOST"]
+        self.assertEqual((u.price, u.gb, u.minutes, u.onnet_unlimited, u.in_table), (3690, 35, 200, True, True))
+        self.assertEqual(u.apps, ["messengers", "social", "video"])
         c = t["Конструктор 25 ГБ + 100 мин"]
         self.assertEqual((c.price, c.gb, c.minutes, c.in_table), (4690 + 990, 25, 100, False))
         self.assertTrue(t["Конструктор 12 ГБ"].in_table)
