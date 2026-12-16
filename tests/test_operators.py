@@ -24,10 +24,18 @@ class ParseTest(unittest.TestCase):
         self.assertEqual((s.price, s.gb, s.minutes, s.onnet_unlimited), (5999, 20, 100, True))
         self.assertEqual(t["Samgau 12999"].gb, math.inf)
 
-    def test_activ_skips_family_home_devices(self):
+    def test_activ_family_and_skips(self):
+        o.SKIPPED.clear()
         t = by_name(o.parse_kcell_like(json.loads(read("activ.json")), "activ", "www.activ.kz"))
         self.assertIn("Лучше за 4990", t)
-        self.assertFalse(any(n.startswith(("Семейн", "Оптимальн", "M2M", "Aulet")) for n in t))
+        self.assertFalse(any(n.startswith(("Оптимальн", "M2M", "Aulet", "Dala")) for n in t))
+        f = t["Семейный 3"]
+        self.assertEqual((f.people, f.price, f.gb, f.minutes, f.onnet_unlimited), (3, 12690, math.inf, 300, True))
+        self.assertIn("С 05.01.27 цена станет 15 390 ₸", f.notes)
+        self.assertEqual(t["Семейный 7+"].people, 7)
+        skipped = {n: r for _, n, r in o.SKIPPED}
+        self.assertEqual(skipped["Dala Ultra"], "для роутера (домашний интернет)")
+        self.assertEqual(skipped["Простой"], "без абонплаты")
         self.assertTrue(t["Студент"].special)
         self.assertFalse(t["Лучше за 6990"].special)
         self.assertEqual(t["Лучше за 6990"].gb, math.inf)
@@ -49,7 +57,8 @@ class ParseTest(unittest.TestCase):
 
     def test_beeline(self):
         t = by_name(o.parse_beeline(read("beeline.html")))
-        self.assertFalse(any("Семья" in n for n in t))
+        f = t["Starlink Семья х4"]
+        self.assertEqual((f.people, f.price, f.gb, f.minutes), (4, 21999, math.inf, 400))
         self.assertEqual(t["Мега за 5999"].gb, 25)
         self.assertEqual(t["Мега за 7999"].gb, 30)          # 15 ГБ + 15 ГБ по акции
         self.assertEqual(t["Мега за 9999"].gb, math.inf)

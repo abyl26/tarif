@@ -46,6 +46,7 @@ class Tariff:
     in_table: bool = True           # False — вариант конструктора, только для подбора
     apps: list[str] = field(default_factory=list)          # безлимитные приложения: messengers, social, video
     addons: dict[str, int] = field(default_factory=dict)   # что можно докупить за ₸/мес: onnet, messengers, social, video
+    people: int = 1                                         # на сколько человек тариф (семейный — больше 1)
 
     def __post_init__(self):
         self.name = re.sub(r"\s+", " ", self.name.replace("\u00a0", " ")).strip()
@@ -57,7 +58,7 @@ class Tariff:
     @property
     def special(self) -> bool:
         """Льготный, молодёжный, для школьников — подключить может не каждый."""
-        return any(re.search(r"льгот|молод|школьник|студент", n, re.I) for n in self.notes)
+        return any(re.search(r"льгот|молод|школьник|студент|сельск", n, re.I) for n in self.notes)
 
     def to_json(self) -> dict:
         d = asdict(self)
@@ -104,6 +105,23 @@ widget_detail(_sort: "sort", isshowtariffpage: "true") { title description amoun
 
 SKIP_FILTERS = {"Для устройств", "activ Дома"}
 
+# Что сайт оператора показывает, но мы сознательно не сравниваем: (оператор, тариф, причина).
+# Попадает в отчёт сборки, чтобы новый тариф не потерялся незаметно.
+SKIPPED: list[tuple[str, str, str]] = []
+
+
+def skip(operator: str, name: str, reason: str) -> None:
+    SKIPPED.append((operator, name, reason))
+
+
+def price_notice(text: str) -> str | None:
+    m = re.search(r"[CС]\s*(\d\d\.\d\d\.\d\d)\s*г?\.?\s*стоимость тарифа составит ([\d\s\u00a0]+₸)", text)
+    return f"С {m.group(1)} цена станет {re.sub(r'\s+', ' ', m.group(2)).strip()}" if m else None
+
+
+def family_note(people: int) -> str:
+    return f"Семейный: на {people} чел., минуты и гигабайты общие"
+
 
 def fetch_kcell_like(site: str, project: str) -> dict:
     return json.loads(http(f"https://{site}/graphql",
@@ -117,16 +135,39 @@ def parse_kcell_like(data: dict, operator: str, site: str) -> list[Tariff]:
         p = t["param"]
         filt = ((p.get("category") or {}).get("tariff_filter_type") or {}).get("name")
         unit = ((p.get("unit") or {}).get("name") or "").lower()
-        if not filt or filt in SKIP_FILTERS or not p.get("cost") or p["name"].startswith("Семейн"):
+        details = [d for w in p["widgets"] if w["widget_type"]["code"] == "details_list" for d in w["widget_detail"]]
+        alltext = " ".join(f"{d.get('title') or ''} {d.get('description') or ''}" for d in details)
+        if filt in SKIP_FILTERS:
+            skip(operator, p["name"], filt)
+            continue
+        if not p.get("cost"):
+            skip(operator, p["name"], "без абонплаты")
             continue
         if "год" in unit:
+            skip(operator, p["name"], "оплата за год")
             continue
-        details = [d for w in p["widgets"] if w["widget_type"]["code"] == "details_list" for d in w["widget_detail"]]
-        gb_vals, minutes, onnet, notes = [], None, False, []
+        if re.search(r"роутер", alltext, re.I):
+            skip(operator, p["name"], "для роутера (домашний интернет)")
+            continue
+        gb_vals, minutes, onnet, notes, people = [], None, False, [], 1
+        for w in p["widgets"]:
+            code = w["widget_type"]["code"]
+            for d in w["widget_detail"]:
+                title = d.get("title") or ""
+                if code == "card_notice_catalog" and price_notice(title):
+                    notes.append(price_notice(title))
+                elif code == "icon_toggle_list" and "домашний интернет" in title.lower():
+                    notes.append("Домашний интернет без доплаты")
         for d in details:
             u = ((d.get("unit") or {}).get("name") or "")
             title, desc = d.get("title") or "", re.sub(r"<[^>]+>|\s+", " ", d.get("description") or "").strip()
             amount = d.get("amount")
+            if re.match(r"\d+ номер", title):
+                m = re.search(r"(\d+)\s+пользовател", desc)
+                people = int(m.group(1)) if m else int(num(title))
+                continue
+            if title.lower() == "для села":
+                notes.append("Только для сельской местности")
             if u == "ГБ":
                 if "5G" in title and amount == "∞":
                     notes.append("Безлимит в 5G")
@@ -147,8 +188,10 @@ def parse_kcell_like(data: dict, operator: str, site: str) -> list[Tariff]:
             notes.append("Только для льготных категорий")
         price = p.get("discounted_price") or p["cost"]
         gb = max((g for g in gb_vals if g is not None), default=None)
+        if people > 1:
+            notes.insert(0, family_note(people))
         out.append(Tariff(operator, p["name"], int(price), gb, minutes, onnet,
-                          f"https://{site}/ru/tariffs", notes))
+                          f"https://{site}/ru/tariffs", notes, people=people))
     return out
 
 
@@ -202,6 +245,7 @@ def parse_altel(html: str) -> list[Tariff]:
         else:
             block.append(s)
         if s.startswith("В семье"):
+            skip("Altel", s, "семейная группа без своей цены: владелец делится своим тарифом")
             break
     return out
 
@@ -305,15 +349,25 @@ def parse_beeline(html: str) -> list[Tariff]:
     for c in cards:
         name = (c.get("title") or "").lstrip("✦ ").strip()
         cost = (c.get("costBlock") or {}).get("newCost")
-        if not name or not cost or name in seen_names or "семья" in name.lower():
+        if not name or name in seen_names:
             continue
         seen_names.add(name)
+        if not cost:
+            skip("Beeline", name, "без абонплаты")
+            continue
         lines = page_text(c.get("topContent") or "")
         lines += [f"{i.get('value')} {i.get('label')}" for i in (c.get("items") or []) if i]
-        gb, minutes, notes = None, None, []
+        gb, minutes, notes, people = None, None, [], 1
         for s in lines:
             low = s.lower()
-            if "безлимитный интернет" in low:
+            m = re.match(r"до (\d+) номер", low)
+            if m:
+                people = int(m.group(1))
+            elif "дом.интернет" in low:
+                notes.append("Домашний интернет без доплаты")
+            elif "домашний интернет к тарифу" in low:
+                notes.append("Можно добавить домашний интернет")
+            elif "безлимитный интернет" in low:
                 gb = INF
             elif re.match(r"\d+ ГБ (на всё|по тарифному)", s):
                 gb = (gb or 0) + num(s)
@@ -326,8 +380,10 @@ def parse_beeline(html: str) -> list[Tariff]:
                 notes.append("Starlink Mobile: связь там, где нет покрытия")
         if "социальн" in name.lower():
             notes.append("Только для льготных категорий")
+        if people > 1:
+            notes.insert(0, family_note(people))
         out.append(Tariff("Beeline", name, int(cost), gb, minutes, False,
-                          "https://beeline.kz/ru/products/tariffs", notes))
+                          "https://beeline.kz/ru/products/tariffs", notes, people=people))
     return out
 
 

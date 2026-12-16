@@ -24,13 +24,22 @@ function withExtras(t, needs) {
   return { ...t, total, extras };
 }
 
+// Для нескольких человек: семейный тариф (минуты и гигабайты общие, поэтому
+// нужно в n раз больше) или отдельный тариф каждому (цена × n).
 function pick(tariffs, need) {
+  const n = need.people || 1;
+  const size = (t) => t.people || 1;
   return tariffs
     .filter((t) => need.special || !t.special)
     .filter((t) => !need.ops || need.ops.includes(t.operator))
-    .filter((t) => amount(t.gb) >= need.gb && amount(t.minutes) >= need.min)
+    .filter((t) => (n === 1 ? size(t) === 1 : size(t) === 1 || size(t) >= n))
+    .filter((t) => {
+      const k = size(t) > 1 ? n : 1;
+      return amount(t.gb) >= need.gb * k && amount(t.minutes) >= need.min * k;
+    })
     .map((t) => withExtras(t, need.needs))
     .filter(Boolean)
+    .map((t) => (n > 1 && size(t) === 1 ? { ...t, count: n, total: t.total * n } : t))
     .sort((a, b) => a.total - b.total || amount(b.gb) - amount(a.gb));
 }
 
@@ -45,7 +54,9 @@ if (typeof module !== "undefined") {
   const badge = (op) => `<span class="badge op-${esc(op.toLowerCase())}">${esc(op)}</span>`;
 
   const vol = (v, unit) => (v === "inf" ? T("unlimited") : v == null ? null : `${v} ${T(unit)}`);
-  const name = (s) => (lang === "en" ? s.replace("Конструктор", "Builder").replace(/ ГБ/g, " GB").replace(/ мин/g, " min") : s);
+  const rawName = (s) => (lang === "en" ? s.replace("Конструктор", "Builder").replace(/ ГБ/g, " GB").replace(/ мин/g, " min").replace("Семья", "Family").replace("Семейный", "Family") : s);
+  const name = (t) => (typeof t === "string" ? rawName(t) : t.count ? T("countName", { n: t.count, name: rawName(t.name) }) : rawName(t.name));
+  const perPerson = (t, need) => (need.people > 1 ? T("perPerson", { p: price(Math.round(t.total / need.people)) }) : "");
   const note = (s) => {
     if (lang === "ru") return s;
     for (const [re, kk, en] of NOTE_RULES) if (re.test(s)) return s.replace(re, lang === "kk" ? kk : en);
@@ -55,7 +66,10 @@ if (typeof module !== "undefined") {
   function facts(t) {
     const gb = vol(t.gb, "gb");
     const min = vol(t.minutes, "min");
-    const out = [gb ? T("fGb", { x: gb }) : T("fNoGb"), min ? T("fMin", { x: min }) : T("fNoMin")];
+    const out = [];
+    if ((t.people || 1) > 1) out.push(T("fFamily", { n: t.people }));
+    if (t.count) out.push(T("fEach"));
+    out.push(gb ? T("fGb", { x: gb }) : T("fNoGb"), min ? T("fMin", { x: min }) : T("fNoMin"));
     if (t.onnet_unlimited) out.push(T("fOnnet"));
     for (const a of t.apps || []) out.push(T("fApp", { x: T(a) }));
     for (const [f, p] of t.extras || []) out.push(T("fAddon", { x: T(f), p: price(p) }));
@@ -72,13 +86,14 @@ if (typeof module !== "undefined") {
       return `<p class="empty">${esc(T("none0", { tips: tips.join(", ") }))}</p>`;
     }
     const [best, ...rest] = list;
-    const bn = best.notes.filter((n) => !/^Безлимит:/.test(n));  // уже показано в «пилюлях»
+    const bn = best.notes.filter((n) => !/^(Безлимит|Семейный):/.test(n));  // уже показано в «пилюлях»
     const notes = bn.length ? `<ul class="notes">${bn.map((n) => `<li>${esc(note(n))}</li>`).join("")}</ul>` : "";
     let html = `<p class="count">${esc(T("count", { n: list.length }))}</p>
     <article class="best">
       <p class="label">${esc(T("best"))}</p>
-      <div class="head">${badge(best.operator)}<h2>${esc(name(best.name))}</h2></div>
+      <div class="head">${badge(best.operator)}<h2>${esc(name(best))}</h2></div>
       <p class="price">${price(best.total)} <small>${esc(T("month"))}</small></p>
+      ${need.people > 1 ? `<p class="per">${esc(perPerson(best, need))}</p>` : ""}
       <ul class="facts">${facts(best).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
       ${notes}
       <a class="go" href="${esc(best.url)}" target="_blank" rel="nofollow noopener">${esc(T("open", { op: best.operator }))}</a>
@@ -86,9 +101,9 @@ if (typeof module !== "undefined") {
     if (rest.length) {
       html += `<div class="others"><h3>${esc(T("others"))}</h3><ol>${rest.slice(0, 8).map((t) => `<li>
         ${badge(t.operator)}
-        <span class="n"><a href="${esc(t.url)}" target="_blank" rel="nofollow noopener">${esc(name(t.name))}</a>
+        <span class="n"><a href="${esc(t.url)}" target="_blank" rel="nofollow noopener">${esc(name(t))}</a>
           <span class="d">${esc(facts(t).join(", "))}</span></span>
-        <span class="p">${price(t.total)}<span>+${price(t.total - best.total)}</span></span>
+        <span class="p">${price(t.total)}<span>+${price(t.total - best.total)}</span>${need.people > 1 ? `<span>${esc(perPerson(t, need))}</span>` : ""}</span>
       </li>`).join("")}</ol></div>`;
     }
     return html;
@@ -113,6 +128,7 @@ if (typeof module !== "undefined") {
     const f = new FormData(form);
     const gb = f.get("gb");
     return {
+      people: Number(f.get("people") || 1),
       gb: gb === "inf" ? Infinity : Number(gb),
       min: Number(f.get("min")),
       special: f.get("special") === "on",
@@ -144,6 +160,7 @@ if (typeof module !== "undefined") {
     }
     for (const el of document.querySelectorAll("[data-i18n-gb]")) el.textContent = `${el.dataset.i18nGb} ${T("gb")}`;
     for (const el of document.querySelectorAll("[data-i18n-min]")) el.textContent = `${el.dataset.i18nMin} ${T("min")}`;
+    for (const el of document.querySelectorAll("[data-i18n-ppl]")) el.textContent = T("ppl", { n: el.dataset.i18nPpl });
     for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     if (data) document.getElementById("table").innerHTML = renderTable(data.tariffs);
     update();

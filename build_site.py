@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import json
+import os
 import math
 import re
 import sys
@@ -71,6 +72,29 @@ def merge_with_old(new: list[dict], errors: dict[str, str]) -> list[dict]:
     return new + [t for t in old if t["operator"] in errors]
 
 
+def report(data: list[dict], errors: dict[str, str]) -> None:
+    """Отчёт о полноте: что появилось, что пропало и что сознательно не сравниваем.
+    На GitHub он попадает в сводку запуска (Actions → запуск → Summary)."""
+    old_file = SITE / "data.json"
+    old = json.loads(old_file.read_text(encoding="utf-8")).get("tariffs", []) if old_file.exists() else []
+    key = lambda t: f"{t['operator']}: {t['name']}"
+    new_names, old_names = {key(t) for t in data}, {key(t) for t in old}
+    lines = ["## Отчёт о тарифах", "", f"Собрано: {len(data)}"]
+    if errors:
+        lines += ["", "**Не удалось собрать (взяты прошлые данные):**"] + [f"- {k}: {v}" for k, v in errors.items()]
+    if old and new_names - old_names:
+        lines += ["", "**Новые тарифы:**"] + [f"- {n}" for n in sorted(new_names - old_names)]
+    if old and old_names - new_names:
+        lines += ["", "**Пропали с сайтов операторов:**"] + [f"- {n}" for n in sorted(old_names - new_names)]
+    lines += ["", "**Не сравниваем (с причиной):**"] + [f"- {o}: {n} — {r}" for o, n, r in op.SKIPPED]
+    text = "\n".join(lines)
+    print(text)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write(text + "\n")
+
+
 def main() -> int:
     tariffs, errors = op.collect()
     data = merge_with_old([t.to_json() for t in tariffs], errors)
@@ -80,10 +104,12 @@ def main() -> int:
         print("Не собрано ни одного тарифа — сайт не обновляю", file=sys.stderr)
         return 1
 
+    report(data, errors)
     now = datetime.now(ALMATY)
     updated = now.strftime("%d.%m.%Y %H:%M")
+    skipped = [{"operator": o, "name": n, "reason": r} for o, n, r in op.SKIPPED]
     (SITE / "data.json").write_text(json.dumps(
-        {"updated": updated, "tariffs": data, "stale": sorted(errors)},
+        {"updated": updated, "tariffs": data, "stale": sorted(errors), "skipped": skipped},
         ensure_ascii=False, allow_nan=False, indent=1), encoding="utf-8")
 
     index = SITE / "index.html"

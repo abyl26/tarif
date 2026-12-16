@@ -138,3 +138,4 @@ footer .made { margin-top: 20px; font-size: 19px; color: var(--ink); font-weight
   table { font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.best .per { color: var(--muted); font-size: 18px; font-weight: 600; margin: -6px 0 14px; }

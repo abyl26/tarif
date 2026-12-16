@@ -43,7 +43,20 @@
   <div class="layout">
     <form id="pick" aria-label="Что вам нужно">
       <fieldset>
-        <legend><b>1</b> <span data-i18n="s1">Интернет в месяц</span></legend>
+        <legend><b>1</b> <span data-i18n="s0">Сколько человек подключаем</span></legend>
+        <div class="chips">
+          <label><input type="radio" name="people" value="1" checked><span data-i18n="me">Только я</span></label>
+          <label><input type="radio" name="people" value="2"><span data-i18n-ppl="2">2 чел.</span></label>
+          <label><input type="radio" name="people" value="3"><span data-i18n-ppl="3">3 чел.</span></label>
+          <label><input type="radio" name="people" value="4"><span data-i18n-ppl="4">4 чел.</span></label>
+          <label><input type="radio" name="people" value="5"><span data-i18n-ppl="5">5 чел.</span></label>
+          <label><input type="radio" name="people" value="6"><span data-i18n-ppl="6">6 чел.</span></label>
+          <label><input type="radio" name="people" value="7"><span data-i18n-ppl="7">7 чел.</span></label>
+        </div>
+        <p class="hint" data-i18n="s0hint">Для нескольких человек сравним семейные тарифы и отдельный тариф каждому. Интернет и минуты дальше выбирайте на одного человека.</p>
+      </fieldset>
+      <fieldset>
+        <legend><b>2</b> <span data-i18n="s1">Интернет в месяц</span></legend>
         <div class="chips">
           <label><input type="radio" name="gb" value="0"><span data-i18n="none">Не нужен</span></label>
           <label><input type="radio" name="gb" value="5"><span data-i18n-gb="5">5 ГБ</span></label>
@@ -55,7 +68,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend><b>2</b> <span data-i18n="s2">Минуты на другие сети</span></legend>
+        <legend><b>3</b> <span data-i18n="s2">Минуты на другие сети</span></legend>
         <div class="chips">
           <label><input type="radio" name="min" value="0"><span data-i18n="nocalls">Не звоню</span></label>
           <label><input type="radio" name="min" value="50"><span data-i18n-min="50">50 мин</span></label>
@@ -65,7 +78,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend><b>3</b> <span data-i18n="s3">Что должно быть безлимитным</span></legend>
+        <legend><b>4</b> <span data-i18n="s3">Что должно быть безлимитным</span></legend>
         <div class="chips multi">
           <label><input type="checkbox" name="need" value="onnet"><span data-i18n="onnet">Звонки внутри своей сети</span></label>
           <label><input type="checkbox" name="need" value="messengers"><span data-i18n="messengers">WhatsApp и Telegram</span></label>
@@ -75,7 +88,7 @@
         <p class="hint" data-i18n="s3hint">Можно ничего не выбирать. Если в тарифе этого нет, но можно докупить отдельно, мы прибавим цену.</p>
       </fieldset>
       <fieldset>
-        <legend><b>4</b> <span data-i18n="s4">Каких операторов сравнивать</span></legend>
+        <legend><b>5</b> <span data-i18n="s4">Каких операторов сравнивать</span></legend>
         <div class="ops">
           <label><input type="checkbox" name="op" value="Beeline" checked><span class="badge op-beeline">Beeline</span></label>
           <label><input type="checkbox" name="op" value="Kcell" checked><span class="badge op-kcell">Kcell</span></label>
@@ -103,7 +116,10 @@
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 5999</a></th><td>25 ГБ</td><td>100 мин</td><td class="num">5 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 7999</a><span class="note">15 ГБ по акции</span></th><td>30 ГБ</td><td>100 мин</td><td class="num">7 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 9999</a></th><td>безлимит</td><td>120 мин</td><td class="num">9 999 ₸</td></tr>
-<tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 12999</a><span class="note">Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>150 мин</td><td class="num">12 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 12999</a><span class="note">Можно добавить домашний интернет; Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>150 мин</td><td class="num">12 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Starlink Семья х2</a><span class="note">Семейный: на 2 чел., минуты и гигабайты общие; Домашний интернет без доплаты; Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>200 мин</td><td class="num">17 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Starlink Семья х4</a><span class="note">Семейный: на 4 чел., минуты и гигабайты общие; Домашний интернет без доплаты; Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>400 мин</td><td class="num">21 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Starlink Семья х6</a><span class="note">Семейный: на 6 чел., минуты и гигабайты общие; Домашний интернет без доплаты; Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>600 мин</td><td class="num">25 999 ₸</td></tr>
 <tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-kcell">Kcell</span></th></tr>
 <tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Samgau 5999</a></th><td>20 ГБ</td><td>100 мин</td><td class="num">5 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Samgau 7999</a><span class="note">Безлимит в 5G</span></th><td>50 ГБ</td><td>250 мин</td><td class="num">7 999 ₸</td></tr>
@@ -114,8 +130,14 @@
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Студент</a><span class="note">Молодёжный: есть ограничения по возрасту</span></th><td>25 ГБ</td><td>250 мин</td><td class="num">2 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 4990</a></th><td>20 ГБ</td><td>100 мин</td><td class="num">4 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Имба Junior</a><span class="note">Безлимит в 5G; Молодёжный: есть ограничения по возрасту</span></th><td>20 ГБ</td><td>30 мин</td><td class="num">4 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Кен дала</a><span class="note">Только для сельской местности</span></th><td>безлимит</td><td>—</td><td class="num">5 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 6990</a></th><td>безлимит</td><td>200 мин</td><td class="num">6 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 9990</a></th><td>безлимит</td><td>300 мин</td><td class="num">9 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 3</a><span class="note">Семейный: на 3 чел., минуты и гигабайты общие; С 05.01.27 цена станет 15 390 ₸</span></th><td>безлимит</td><td>300 мин</td><td class="num">12 690 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 5+</a><span class="note">Семейный: на 5 чел., минуты и гигабайты общие; С 05.01.27 цена станет 18 390 ₸; Домашний интернет без доплаты</span></th><td>безлимит</td><td>500 мин</td><td class="num">14 690 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 5</a><span class="note">Семейный: на 5 чел., минуты и гигабайты общие; С 05.01.27 цена станет 18 390 ₸; Домашний интернет без доплаты</span></th><td>безлимит</td><td>500 мин</td><td class="num">14 690 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 7+</a><span class="note">Семейный: на 7 чел., минуты и гигабайты общие; С 05.01.27 цена станет 24 390 ₸; Домашний интернет без доплаты</span></th><td>безлимит</td><td>700 мин</td><td class="num">19 690 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 7</a><span class="note">Семейный: на 7 чел., минуты и гигабайты общие; С 05.01.27 цена станет 24 390 ₸; Домашний интернет без доплаты</span></th><td>безлимит</td><td>700 мин</td><td class="num">19 690 ₸</td></tr>
 <tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-tele2">Tele2</span></th></tr>
 <tr><th scope="row"><a href="https://tele2.kz/tariffs" rel="nofollow noopener" target="_blank">Безлимит для всех</a><span class="note">Полная скорость до 200 ГБ; Только для новых пользователей; Цена не изменится до 2028 года</span></th><td>безлимит</td><td>100 мин</td><td class="num">5 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://tele2.kz/tariffs" rel="nofollow noopener" target="_blank">Безлимит по полной</a><span class="note">Полная скорость до 200 ГБ; Только для новых пользователей; Цена не изменится до 2028 года</span></th><td>безлимит</td><td>250 мин</td><td class="num">7 990 ₸</td></tr>
@@ -134,11 +156,11 @@
 <!--/TABLE--></tbody>
       </table>
     </div>
-    <p class="hint" data-i18n="total">Всего тарифов в таблице: <span id="count"><!--COUNT-->27<!--/COUNT--></span></p>
+    <p class="hint" data-i18n="total">Всего тарифов в таблице: <span id="count"><!--COUNT-->36<!--/COUNT--></span></p>
   </section>
 
   <footer>
-    <p data-i18n="foot1">Цены взяты с сайтов операторов <span id="updated"><!--UPDATED-->16.12.2026 18:05<!--/UPDATED--></span> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
+    <p data-i18n="foot1">Цены взяты с сайтов операторов <span id="updated"><!--UPDATED-->16.12.2026 18:15<!--/UPDATED--></span> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
     <p data-i18n="foot2">Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.</p>
     <p class="made"><span data-i18n="made">Арзан делает</span> <a href="https://github.com/abyl26" rel="noopener" target="_blank" data-i18n="author">Абылай</a></p>
   </footer>

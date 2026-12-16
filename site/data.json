@@ -1,5 +1,5 @@
 {
- "updated": "16.12.2026 18:05",
+ "updated": "16.12.2026 18:15",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -13,6 +13,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -27,6 +28,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -43,6 +45,101 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Семейный 5+",
+   "price": 14690,
+   "gb": "inf",
+   "minutes": 500.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Семейный: на 5 чел., минуты и гигабайты общие",
+    "С 05.01.27 цена станет 18 390 ₸",
+    "Домашний интернет без доплаты"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 5,
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Семейный 7+",
+   "price": 19690,
+   "gb": "inf",
+   "minutes": 700.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Семейный: на 7 чел., минуты и гигабайты общие",
+    "С 05.01.27 цена станет 24 390 ₸",
+    "Домашний интернет без доплаты"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 7,
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Семейный 7",
+   "price": 19690,
+   "gb": "inf",
+   "minutes": 700.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Семейный: на 7 чел., минуты и гигабайты общие",
+    "С 05.01.27 цена станет 24 390 ₸",
+    "Домашний интернет без доплаты"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 7,
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Семейный 5",
+   "price": 14690,
+   "gb": "inf",
+   "minutes": 500.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Семейный: на 5 чел., минуты и гигабайты общие",
+    "С 05.01.27 цена станет 18 390 ₸",
+    "Домашний интернет без доплаты"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 5,
+   "special": false
+  },
+  {
+   "operator": "activ",
+   "name": "Семейный 3",
+   "price": 12690,
+   "gb": "inf",
+   "minutes": 300.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Семейный: на 3 чел., минуты и гигабайты общие",
+    "С 05.01.27 цена станет 15 390 ₸"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 3,
    "special": false
   },
   {
@@ -57,6 +154,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -71,6 +169,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -85,6 +184,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -101,6 +201,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": true
   },
   {
@@ -115,6 +216,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -131,6 +233,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": true
   },
   {
@@ -148,6 +251,24 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
+   "special": true
+  },
+  {
+   "operator": "activ",
+   "name": "Кен дала",
+   "price": 5990,
+   "gb": "inf",
+   "minutes": null,
+   "onnet_unlimited": false,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Только для сельской местности"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 1,
    "special": true
   },
   {
@@ -166,6 +287,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -184,6 +306,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -200,6 +323,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -220,6 +344,7 @@
     "social"
    ],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -234,6 +359,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -250,6 +376,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": true
   },
   {
@@ -266,7 +393,65 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": true
+  },
+  {
+   "operator": "Beeline",
+   "name": "Starlink Семья х6",
+   "price": 25999,
+   "gb": "inf",
+   "minutes": 600.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "Семейный: на 6 чел., минуты и гигабайты общие",
+    "Домашний интернет без доплаты",
+    "Starlink Mobile: связь там, где нет покрытия"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 6,
+   "special": false
+  },
+  {
+   "operator": "Beeline",
+   "name": "Starlink Семья х4",
+   "price": 21999,
+   "gb": "inf",
+   "minutes": 400.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "Семейный: на 4 чел., минуты и гигабайты общие",
+    "Домашний интернет без доплаты",
+    "Starlink Mobile: связь там, где нет покрытия"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 4,
+   "special": false
+  },
+  {
+   "operator": "Beeline",
+   "name": "Starlink Семья х2",
+   "price": 17999,
+   "gb": "inf",
+   "minutes": 200.0,
+   "onnet_unlimited": false,
+   "url": "https://beeline.kz/ru/products/tariffs",
+   "notes": [
+    "Семейный: на 2 чел., минуты и гигабайты общие",
+    "Домашний интернет без доплаты",
+    "Starlink Mobile: связь там, где нет покрытия"
+   ],
+   "in_table": true,
+   "apps": [],
+   "addons": {},
+   "people": 2,
+   "special": false
   },
   {
    "operator": "Beeline",
@@ -277,11 +462,13 @@
    "onnet_unlimited": false,
    "url": "https://beeline.kz/ru/products/tariffs",
    "notes": [
+    "Можно добавить домашний интернет",
     "Starlink Mobile: связь там, где нет покрытия"
    ],
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -296,6 +483,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -312,6 +500,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -328,6 +517,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": true
   },
   {
@@ -342,6 +532,7 @@
    "in_table": true,
    "apps": [],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -363,6 +554,7 @@
     "video"
    ],
    "addons": {},
+   "people": 1,
    "special": false
   },
   {
@@ -385,6 +577,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -406,6 +599,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -427,6 +621,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -448,6 +643,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -470,6 +666,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -491,6 +688,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -512,6 +710,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -533,6 +732,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -555,6 +755,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -576,6 +777,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -597,6 +799,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -618,6 +821,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -640,6 +844,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -661,6 +866,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -682,6 +888,7 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   },
   {
@@ -703,8 +910,101 @@
     "messengers": 490,
     "video": 1590
    },
+   "people": 1,
    "special": false
   }
  ],
- "stale": []
+ "stale": [],
+ "skipped": [
+  {
+   "operator": "Kcell",
+   "name": "Основной",
+   "reason": "без абонплаты"
+  },
+  {
+   "operator": "Kcell",
+   "name": "Aulet Unlim",
+   "reason": "Для устройств"
+  },
+  {
+   "operator": "activ",
+   "name": "Простой",
+   "reason": "без абонплаты"
+  },
+  {
+   "operator": "activ",
+   "name": "M2M Турбо",
+   "reason": "Для устройств"
+  },
+  {
+   "operator": "activ",
+   "name": "M2M Турбо 365",
+   "reason": "Для устройств"
+  },
+  {
+   "operator": "activ",
+   "name": "Aulet Unlim",
+   "reason": "Для устройств"
+  },
+  {
+   "operator": "activ",
+   "name": "Оптимальный +5",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Оптимальный +3",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Оптимальный +7",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Премиальный +3",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Премиальный +5",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Премиальный +7",
+   "reason": "activ Дома"
+  },
+  {
+   "operator": "activ",
+   "name": "Dala Ultra",
+   "reason": "для роутера (домашний интернет)"
+  },
+  {
+   "operator": "activ",
+   "name": "Dala Plus",
+   "reason": "для роутера (домашний интернет)"
+  },
+  {
+   "operator": "activ",
+   "name": "Ken dala Plus",
+   "reason": "для роутера (домашний интернет)"
+  },
+  {
+   "operator": "Altel",
+   "name": "В семье Altel",
+   "reason": "семейная группа без своей цены: владелец делится своим тарифом"
+  },
+  {
+   "operator": "Beeline",
+   "name": "Простой",
+   "reason": "без абонплаты"
+  },
+  {
+   "operator": "Beeline",
+   "name": "Учебный",
+   "reason": "без абонплаты"
+  }
+ ]
 }

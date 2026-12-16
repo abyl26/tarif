@@ -1,6 +1,10 @@
 // Тексты сайта на трёх языках. {n}, {date}, {x} и т. п. подставляются в app.js.
 const I18N = {
   ru: {
+    s0: "Сколько человек подключаем", me: "Только я", ppl: "{n} чел.",
+    s0hint: "Для нескольких человек сравним семейные тарифы и отдельный тариф каждому. Интернет и минуты дальше выбирайте на одного человека.",
+    fFamily: "один тариф на {n} чел.", fEach: "отдельный номер каждому", perPerson: "≈ {p} на человека",
+    countName: "{n} × {name}",
     logo: "арзан",
     title: "Какой тариф связи дешевле в Казахстане — подбор по ГБ и минутам | Арзан",
     h1: "Найдите самый дешёвый тариф связи под себя",
@@ -35,6 +39,10 @@ const I18N = {
     loadErr: "Не удалось загрузить тарифы. Обновите страницу.",
   },
   kk: {
+    s0: "Қанша адам қосылады", me: "Тек мен", ppl: "{n} адам",
+    s0hint: "Бірнеше адамға отбасылық тарифтерді және әркімге бөлек тарифті салыстырамыз. Интернет пен минутты әрі қарай бір адамға таңдаңыз.",
+    fFamily: "{n} адамға бір тариф", fEach: "әркімге бөлек нөмір", perPerson: "≈ бір адамға {p}",
+    countName: "{n} × {name}",
     logo: "арзан",
     title: "Қазақстанда қай байланыс тарифі арзан — ГБ мен минут бойынша таңдау | Арзан",
     h1: "Өзіңізге ең арзан байланыс тарифін табыңыз",
@@ -69,6 +77,10 @@ const I18N = {
     loadErr: "Тарифтерді жүктеу мүмкін болмады. Бетті жаңартыңыз.",
   },
   en: {
+    s0: "How many people", me: "Just me", ppl: "{n} people",
+    s0hint: "For several people we compare family plans with a separate plan for each person. Choose data and minutes per person below.",
+    fFamily: "one plan for {n} people", fEach: "a separate number for each", perPerson: "≈ {p} per person",
+    countName: "{n} × {name}",
     logo: "arzan",
     title: "Cheapest mobile plan in Kazakhstan — compare by GB and minutes | Arzan",
     h1: "Find the cheapest mobile plan for you",
@@ -106,6 +118,11 @@ const I18N = {
 
 // Пояснения к тарифам приходят с сайтов операторов по-русски: переводим известные.
 const NOTE_RULES = [
+  [/^Семейный: на (\d+) чел\., минуты и гигабайты общие$/, "Отбасылық: $1 адамға, минут пен гигабайт ортақ", "Family plan for $1 people: minutes and data are shared"],
+  [/^С (\S+) цена станет (.+)$/, "$1 бастап бағасы $2 болады", "From $1 the price will be $2"],
+  [/^Домашний интернет без доплаты$/, "Үй интернеті қосымша төлемсіз", "Home internet at no extra cost"],
+  [/^Можно добавить домашний интернет$/, "Үй интернетін қосуға болады", "Home internet can be added"],
+  [/^Только для сельской местности$/, "Тек ауылдық жерлерге", "Rural areas only"],
   [/^Только для льготных категорий$/, "Тек жеңілдігі бар санаттарға", "Only for eligible categories"],
   [/^Молодёжный: есть ограничения по возрасту$/, "Жастарға арналған: жас шектеуі бар", "Youth plan: age limits apply"],
   [/^Безлимит в 5G$/, "5G-де шексіз", "Unlimited on 5G"],
