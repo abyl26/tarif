@@ -43,7 +43,8 @@ def render_table(tariffs: list[dict]) -> str:
                        key=lambda t: t["price"])
         if not group:
             continue
-        rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">{escape(operator)}</th></tr>')
+        rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">'
+                    f'<span class="badge op-{operator.lower()}">{escape(operator)}</span></th></tr>')
         for t in group:
             note = f'<span class="note">{escape("; ".join(t["notes"]))}</span>' if t["notes"] else ""
             rows.append(

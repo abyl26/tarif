@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="google-site-verification" content="eshlaymdlGNXhrjpWJsG1y18nvd69K4mFfQOpSE8nNw">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Какой тариф связи дешевле в Казахстане — подбор по ГБ и минутам | Тариф</title>
+<title>Какой тариф связи дешевле в Казахстане — подбор по ГБ и минутам | Арзан</title>
 <meta name="description" content="Сравнение тарифов Beeline, Kcell, activ, Tele2, Altel и izi. Укажите, сколько нужно интернета и минут, — сайт покажет самый дешёвый тариф. Цены с сайтов операторов, обновление каждый день.">
 <link rel="canonical" href="https://abyl26.github.io/tarif/">
-<meta property="og:title" content="Какой тариф связи дешевле — Тариф">
+<meta property="og:title" content="Арзан: какой тариф связи дешевле">
 <meta property="og:description" content="Самый дешёвый тариф Beeline, Kcell, activ, Tele2, Altel и izi под ваши гигабайты и минуты.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://abyl26.github.io/tarif/">
@@ -20,16 +20,24 @@
 </head>
 <body>
 <main>
-  <header>
-    <p class="brand">Тариф</p>
-    <h1>Какой тариф связи вам дешевле</h1>
-    <p class="lead">Отметьте, сколько вам нужно интернета и минут. Сайт сравнит тарифы Beeline, Kcell, activ, Tele2, Altel и izi (всего <!--COUNT-->26<!--/COUNT-->) и покажет самый дешёвый.</p>
+  <header class="top">
+    <a class="logo" href="./" aria-label="Арзан, на главную">
+      <svg viewBox="0 0 28 22" aria-hidden="true"><rect x="0" y="14" width="5" height="8" rx="1.5"/><rect x="7.5" y="9" width="5" height="13" rx="1.5"/><rect x="15" y="4" width="5" height="18" rx="1.5"/><rect x="22.5" y="0" width="5" height="22" rx="1.5" class="off"/></svg>
+      арзан
+    </a>
+    <span class="by">by Abylai</span>
   </header>
+
+  <section class="hero">
+    <h1>Найдите самый дешёвый тариф связи под себя</h1>
+    <p class="lead">Выберите, сколько нужно интернета и минут, и каких операторов сравнивать. Сравниваем <!--COUNT-->26<!--/COUNT--> тарифов шести операторов, цены с их сайтов обновляются каждый день.</p>
+  </section>
 
   <form id="pick" aria-label="Что вам нужно">
     <fieldset>
-      <legend>Интернет в месяц</legend>
-      <div class="bars" data-name="gb">
+      <legend><b>1</b> Интернет в месяц</legend>
+      <div class="chips">
+        <label><input type="radio" name="gb" value="0"><span>Не нужен</span></label>
         <label><input type="radio" name="gb" value="5"><span>5 ГБ</span></label>
         <label><input type="radio" name="gb" value="10"><span>10 ГБ</span></label>
         <label><input type="radio" name="gb" value="20" checked><span>20 ГБ</span></label>
@@ -39,38 +47,50 @@
       </div>
     </fieldset>
     <fieldset>
-      <legend>Минуты на других операторов</legend>
-      <div class="bars" data-name="min">
+      <legend><b>2</b> Минуты на другие сети</legend>
+      <div class="chips">
         <label><input type="radio" name="min" value="0"><span>Не звоню</span></label>
-        <label><input type="radio" name="min" value="50"><span>50</span></label>
-        <label><input type="radio" name="min" value="100" checked><span>100</span></label>
-        <label><input type="radio" name="min" value="200"><span>200</span></label>
-        <label><input type="radio" name="min" value="300"><span>300</span></label>
+        <label><input type="radio" name="min" value="50"><span>50 мин</span></label>
+        <label><input type="radio" name="min" value="100" checked><span>100 мин</span></label>
+        <label><input type="radio" name="min" value="200"><span>200 мин</span></label>
+        <label><input type="radio" name="min" value="300"><span>300 мин</span></label>
       </div>
+      <label class="check"><input type="checkbox" name="onnet"> Нужны безлимитные звонки внутри своей сети</label>
     </fieldset>
-    <label class="check"><input type="checkbox" name="special"> Показывать льготные и молодёжные тарифы</label>
+    <fieldset>
+      <legend><b>3</b> Каких операторов сравнивать</legend>
+      <div class="ops">
+        <label><input type="checkbox" name="op" value="Beeline" checked><span class="badge op-beeline">Beeline</span></label>
+        <label><input type="checkbox" name="op" value="Kcell" checked><span class="badge op-kcell">Kcell</span></label>
+        <label><input type="checkbox" name="op" value="activ" checked><span class="badge op-activ">activ</span></label>
+        <label><input type="checkbox" name="op" value="Tele2" checked><span class="badge op-tele2">Tele2</span></label>
+        <label><input type="checkbox" name="op" value="Altel" checked><span class="badge op-altel">Altel</span></label>
+        <label><input type="checkbox" name="op" value="izi" checked><span class="badge op-izi">izi</span></label>
+      </div>
+      <label class="check"><input type="checkbox" name="special"> Показывать льготные и молодёжные тарифы</label>
+    </fieldset>
   </form>
 
   <section id="result" aria-live="polite"></section>
 
-  <section class="all">
+<section class="all">
     <h2>Все тарифы для смартфона</h2>
     <p class="hint">Цены за месяц или 30 дней. Минуты — звонки на номера других операторов. Семейные, домашние тарифы и тарифы для роутеров не сравниваем. У izi нет абонплаты: пакеты интернета и минут покупаются отдельно и не сгорают, в подборе они складываются.</p>
     <div class="scroll">
       <table>
         <thead><tr><th scope="col">Тариф</th><th scope="col">Интернет</th><th scope="col">Минуты</th><th scope="col" class="num">Цена</th></tr></thead>
         <tbody id="table"><!--TABLE-->
-<tr class="op"><th colspan="4" scope="rowgroup">Beeline</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-beeline">Beeline</span></th></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега+ Социальный</a><span class="note">Только для льготных категорий</span></th><td>18 ГБ</td><td>180 мин</td><td class="num">4 390 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 5999</a></th><td>25 ГБ</td><td>100 мин</td><td class="num">5 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 7999</a><span class="note">15 ГБ по акции</span></th><td>30 ГБ</td><td>100 мин</td><td class="num">7 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 9999</a></th><td>безлимит</td><td>120 мин</td><td class="num">9 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://beeline.kz/ru/products/tariffs" rel="nofollow noopener" target="_blank">Мега за 12999</a><span class="note">Starlink Mobile: связь там, где нет покрытия</span></th><td>безлимит</td><td>150 мин</td><td class="num">12 999 ₸</td></tr>
-<tr class="op"><th colspan="4" scope="rowgroup">Kcell</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-kcell">Kcell</span></th></tr>
 <tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Samgau 5999</a></th><td>20 ГБ</td><td>100 мин</td><td class="num">5 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Samgau 7999</a><span class="note">Безлимит в 5G</span></th><td>50 ГБ</td><td>250 мин</td><td class="num">7 999 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Samgau 12999</a></th><td>безлимит</td><td>350 мин</td><td class="num">12 999 ₸</td></tr>
-<tr class="op"><th colspan="4" scope="rowgroup">activ</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-activ">activ</span></th></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Социальный</a><span class="note">Только для льготных категорий</span></th><td>10 ГБ</td><td>100 мин</td><td class="num">1 790 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Алло</a></th><td>—</td><td>110 мин</td><td class="num">2 490 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Студент</a><span class="note">Молодёжный: есть ограничения по возрасту</span></th><td>25 ГБ</td><td>250 мин</td><td class="num">2 990 ₸</td></tr>
@@ -78,16 +98,16 @@
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Имба Junior</a><span class="note">Безлимит в 5G; Молодёжный: есть ограничения по возрасту</span></th><td>20 ГБ</td><td>30 мин</td><td class="num">4 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 6990</a></th><td>безлимит</td><td>200 мин</td><td class="num">6 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 9990</a></th><td>безлимит</td><td>300 мин</td><td class="num">9 990 ₸</td></tr>
-<tr class="op"><th colspan="4" scope="rowgroup">Tele2</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-tele2">Tele2</span></th></tr>
 <tr><th scope="row"><a href="https://tele2.kz/tariffs" rel="nofollow noopener" target="_blank">Безлимит для всех</a><span class="note">Полная скорость до 200 ГБ; Только для новых пользователей; Цена не изменится до 2028 года</span></th><td>безлимит</td><td>100 мин</td><td class="num">5 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://tele2.kz/tariffs" rel="nofollow noopener" target="_blank">Безлимит по полной</a><span class="note">Полная скорость до 200 ГБ; Только для новых пользователей; Цена не изменится до 2028 года</span></th><td>безлимит</td><td>250 мин</td><td class="num">7 990 ₸</td></tr>
-<tr class="op"><th colspan="4" scope="rowgroup">Altel</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-altel">Altel</span></th></tr>
 <tr><th scope="row"><a href="https://altel.kz/new/tariffs/tariff_smart" rel="nofollow noopener" target="_blank">Білім</a><span class="note">Для школьников и студентов</span></th><td>1 ГБ</td><td>—</td><td class="num">990 ₸</td></tr>
 <tr><th scope="row"><a href="https://altel.kz/new/tariffs/tariff_smart" rel="nofollow noopener" target="_blank">Льготный</a><span class="note">Только для льготных категорий</span></th><td>7 ГБ</td><td>50 мин</td><td class="num">1 090 ₸</td></tr>
 <tr><th scope="row"><a href="https://altel.kz/new/tariffs/tariff_smart" rel="nofollow noopener" target="_blank">Еркін</a><span class="note">Безлимит в 5G</span></th><td>25 ГБ</td><td>100 мин</td><td class="num">4 490 ₸</td></tr>
 <tr><th scope="row"><a href="https://altel.kz/new/tariffs/tariff_smart" rel="nofollow noopener" target="_blank">Еркін+</a><span class="note">Безлимит в 5G; Безлимит: Instagram, TikTok, WhatsApp, Telegram</span></th><td>40 ГБ</td><td>200 мин</td><td class="num">5 490 ₸</td></tr>
 <tr><th scope="row"><a href="https://altel.kz/new/tariffs/tariff_smart" rel="nofollow noopener" target="_blank">Еркін Бар</a></th><td>безлимит</td><td>250 мин</td><td class="num">6 490 ₸</td></tr>
-<tr class="op"><th colspan="4" scope="rowgroup">izi</th></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-izi">izi</span></th></tr>
 <tr><th scope="row"><a href="https://izi.me/kz/ru" rel="nofollow noopener" target="_blank">Конструктор 12 ГБ</a><span class="note">Пакеты не сгорают: докупаете, когда закончатся; Звонки без пакета — 18 ₸/мин</span></th><td>12 ГБ</td><td>—</td><td class="num">3 490 ₸</td></tr>
 <tr><th scope="row"><a href="https://izi.me/kz/ru" rel="nofollow noopener" target="_blank">Конструктор 25 ГБ</a><span class="note">Пакеты не сгорают: докупаете, когда закончатся; Звонки без пакета — 18 ₸/мин</span></th><td>25 ГБ</td><td>—</td><td class="num">4 690 ₸</td></tr>
 <tr><th scope="row"><a href="https://izi.me/kz/ru" rel="nofollow noopener" target="_blank">Конструктор 32 ГБ</a><span class="note">Пакеты не сгорают: докупаете, когда закончатся; Звонки без пакета — 18 ₸/мин</span></th><td>32 ГБ</td><td>—</td><td class="num">4 990 ₸</td></tr>
@@ -98,8 +118,9 @@
   </section>
 
   <footer>
-    <p>Цены взяты с сайтов операторов <!--UPDATED-->15.12.2026 21:38<!--/UPDATED--> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
-    <p>Сайт не связан с операторами связи.</p>
+    <p>Цены взяты с сайтов операторов <!--UPDATED-->16.12.2026 17:47<!--/UPDATED--> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
+    <p>Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.</p>
+    <p class="made">Арзан делает <a href="https://github.com/abyl26" rel="noopener" target="_blank">Абылай</a>.</p>
   </footer>
 </main>
 <script src="app.js"></script>

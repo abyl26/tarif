@@ -1,5 +1,5 @@
-// Подбор тарифа: берём все тарифы, где интернета и минут не меньше нужного,
-// и сортируем по цене.
+// Подбор тарифа: берём тарифы выбранных операторов, где интернета и минут
+// не меньше нужного, и сортируем по цене.
 
 function amount(v) {
   if (v === "inf") return Infinity;
@@ -9,52 +9,66 @@ function amount(v) {
 function pick(tariffs, need) {
   return tariffs
     .filter((t) => need.special || !t.special)
+    .filter((t) => !need.ops || need.ops.includes(t.operator))
+    .filter((t) => !need.onnet || t.onnet_unlimited)
     .filter((t) => amount(t.gb) >= need.gb && amount(t.minutes) >= need.min)
     .sort((a, b) => a.price - b.price || amount(b.gb) - amount(a.gb));
 }
 
 function price(n) {
-  return n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₸";
+  return n.toLocaleString("ru-RU").replace(/\s/g, " ") + " ₸";
 }
 
 function vol(v, unit) {
   if (v === "inf") return "безлимит";
   if (v == null) return null;
-  return `${v} ${unit}`;
-}
-
-function describe(t) {
-  const parts = [];
-  const gb = vol(t.gb, "ГБ");
-  const min = vol(t.minutes, "мин");
-  parts.push(gb ? `интернет ${gb}` : "без пакета интернета");
-  if (min) parts.push(`${min} на других операторов`);
-  if (t.onnet_unlimited) parts.push(`безлимит внутри сети ${t.operator}`);
-  return parts.join(", ");
+  return `${v} ${unit}`;
 }
 
 function esc(s) {
   return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
+function badge(op) {
+  return `<span class="badge op-${esc(op.toLowerCase())}">${esc(op)}</span>`;
+}
+
+// Что входит в тариф, короткими фразами.
+function facts(t) {
+  const gb = vol(t.gb, "ГБ");
+  const min = vol(t.minutes, "мин");
+  const out = [gb ? `${gb} интернета` : "без интернета", min ? `${min} на другие сети` : "без минут на другие сети"];
+  if (t.onnet_unlimited) out.push("безлимит внутри сети");
+  return out;
+}
+
 function render(list, need) {
+  if (!need.ops.length) {
+    return `<p class="empty">Отметьте хотя бы одного оператора в шаге 3.</p>`;
+  }
   if (!list.length) {
-    return `<p class="empty">Под такие условия тарифа нет. Уменьшите гигабайты или минуты${need.special ? "" : " или включите льготные тарифы"}.</p>`;
+    const tips = ["уменьшите гигабайты или минуты"];
+    if (need.onnet) tips.push("уберите безлимит внутри сети");
+    if (need.ops.length < 6) tips.push("добавьте операторов");
+    if (!need.special) tips.push("включите льготные тарифы");
+    return `<p class="empty">Под такие условия тарифа нет. Попробуйте: ${tips.join(", ")}.</p>`;
   }
   const [best, ...rest] = list;
   const notes = best.notes.length ? `<ul class="notes">${best.notes.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
-  let html = `<div class="best">
+  let html = `<p class="count">Подходит тарифов: ${list.length}</p>
+  <article class="best">
     <p class="label">Дешевле всего</p>
+    <div class="head">${badge(best.operator)}<h2>${esc(best.name)}</h2></div>
     <p class="price">${price(best.price)} <small>в месяц</small></p>
-    <p class="who">${esc(best.operator)}, тариф «${esc(best.name)}»</p>
-    <p class="what">${esc(describe(best))}</p>
+    <ul class="facts">${facts(best).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
     ${notes}
-    <a href="${esc(best.url)}" target="_blank" rel="nofollow noopener">Открыть на сайте ${esc(best.operator)}</a>
-  </div>`;
+    <a class="go" href="${esc(best.url)}" target="_blank" rel="nofollow noopener">Открыть тариф на сайте ${esc(best.operator)}</a>
+  </article>`;
   if (rest.length) {
-    html += `<div class="others"><h3>Ещё подходят</h3><ol>${rest.slice(0, 6).map((t) => `<li>
-      <span class="n">${esc(t.operator)} · <a href="${esc(t.url)}" target="_blank" rel="nofollow noopener">${esc(t.name)}</a></span>
-      <span class="d">${esc(describe(t))}</span>
+    html += `<div class="others"><h3>Ещё подходят</h3><ol>${rest.slice(0, 8).map((t) => `<li>
+      ${badge(t.operator)}
+      <span class="n"><a href="${esc(t.url)}" target="_blank" rel="nofollow noopener">${esc(t.name)}</a>
+        <span class="d">${esc(facts(t).join(", "))}</span></span>
       <span class="p">${price(t.price)}<span>+${price(t.price - best.price)}</span></span>
     </li>`).join("")}</ol></div>`;
   }
@@ -64,15 +78,13 @@ function render(list, need) {
 function readNeed(form) {
   const f = new FormData(form);
   const gb = f.get("gb");
-  return { gb: gb === "inf" ? Infinity : Number(gb), min: Number(f.get("min")), special: f.get("special") === "on" };
-}
-
-function markBars(form) {
-  for (const group of form.querySelectorAll(".bars")) {
-    const labels = [...group.querySelectorAll("label")];
-    const idx = labels.findIndex((l) => l.querySelector("input").checked);
-    labels.forEach((l, i) => l.classList.toggle("on", i <= idx));
-  }
+  return {
+    gb: gb === "inf" ? Infinity : Number(gb),
+    min: Number(f.get("min")),
+    special: f.get("special") === "on",
+    onnet: f.get("onnet") === "on",
+    ops: f.getAll("op"),
+  };
 }
 
 async function main() {
@@ -80,8 +92,8 @@ async function main() {
   const out = document.getElementById("result");
   const data = await fetch("data.json", { cache: "no-cache" }).then((r) => r.json());
   const update = () => {
-    markBars(form);
-    out.innerHTML = render(pick(data.tariffs, readNeed(form)), readNeed(form));
+    const need = readNeed(form);
+    out.innerHTML = render(pick(data.tariffs, need), need);
   };
   form.addEventListener("change", update);
   update();
@@ -91,6 +103,6 @@ if (typeof module !== "undefined") {
   module.exports = { pick, amount };
 } else {
   main().catch(() => {
-    document.getElementById("result").innerHTML = '<p class="empty">Не удалось загрузить тарифы. Обновите страницу. Таблица всех тарифов — ниже.</p>';
+    document.getElementById("result").innerHTML = '<p class="empty">Не удалось загрузить тарифы. Обновите страницу. Таблица всех тарифов ниже.</p>';
   });
 }

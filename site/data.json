@@ -1,5 +1,5 @@
 {
- "updated": "15.12.2026 21:38",
+ "updated": "16.12.2026 17:47",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -103,6 +103,20 @@
   },
   {
    "operator": "activ",
+   "name": "Студент",
+   "price": 2990,
+   "gb": 25.0,
+   "minutes": 250.0,
+   "onnet_unlimited": true,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "notes": [
+    "Молодёжный: есть ограничения по возрасту"
+   ],
+   "in_table": true,
+   "special": true
+  },
+  {
+   "operator": "activ",
    "name": "Имба Junior",
    "price": 4990,
    "gb": 20.0,
@@ -111,20 +125,6 @@
    "url": "https://www.activ.kz/ru/tariffs",
    "notes": [
     "Безлимит в 5G",
-    "Молодёжный: есть ограничения по возрасту"
-   ],
-   "in_table": true,
-   "special": true
-  },
-  {
-   "operator": "activ",
-   "name": "Студент",
-   "price": 2990,
-   "gb": 25.0,
-   "minutes": 250.0,
-   "onnet_unlimited": true,
-   "url": "https://www.activ.kz/ru/tariffs",
-   "notes": [
     "Молодёжный: есть ограничения по возрасту"
    ],
    "in_table": true,

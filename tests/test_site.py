@@ -25,8 +25,8 @@ class SiteTest(unittest.TestCase):
 
     def test_js_pick(self):
         tariffs = [
-            {"price": 5990, "gb": "inf", "minutes": 100, "special": False},
-            {"price": 4490, "gb": 25, "minutes": 100, "special": False},
+            {"price": 5990, "gb": "inf", "minutes": 100, "special": False, "operator": "Tele2", "onnet_unlimited": True},
+            {"price": 4490, "gb": 25, "minutes": 100, "special": False, "operator": "Altel", "onnet_unlimited": False},
             {"price": 2990, "gb": 25, "minutes": 250, "special": True},
             {"price": 990, "gb": 1, "minutes": None, "special": False},
         ]
@@ -37,10 +37,12 @@ class SiteTest(unittest.TestCase):
           pick(t, {{gb: 20, min: 100, special: false}}).map(x => x.price),
           pick(t, {{gb: 20, min: 100, special: true}}).map(x => x.price),
           pick(t, {{gb: Infinity, min: 0, special: false}}).map(x => x.price),
+          pick(t, {{gb: 20, min: 100, special: false, ops: ["Altel"]}}).map(x => x.price),
+          pick(t, {{gb: 20, min: 100, special: false, onnet: true}}).map(x => x.price),
         ]));
         """
         out = subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout
-        self.assertEqual(json.loads(out), [[4490, 5990], [2990, 4490, 5990], [5990]])
+        self.assertEqual(json.loads(out), [[4490, 5990], [2990, 4490, 5990], [5990], [4490], [5990]])
 
 
 if __name__ == "__main__":
