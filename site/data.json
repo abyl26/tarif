@@ -1,5 +1,5 @@
 {
- "updated": "16.12.2026 18:15",
+ "updated": "16.12.2026 18:32",
  "tariffs": [
   {
    "operator": "Kcell",
@@ -247,23 +247,6 @@
    "notes": [
     "Безлимит в 5G",
     "Молодёжный: есть ограничения по возрасту"
-   ],
-   "in_table": true,
-   "apps": [],
-   "addons": {},
-   "people": 1,
-   "special": true
-  },
-  {
-   "operator": "activ",
-   "name": "Кен дала",
-   "price": 5990,
-   "gb": "inf",
-   "minutes": null,
-   "onnet_unlimited": false,
-   "url": "https://www.activ.kz/ru/tariffs",
-   "notes": [
-    "Только для сельской местности"
    ],
    "in_table": true,
    "apps": [],
@@ -924,7 +907,7 @@
   {
    "operator": "Kcell",
    "name": "Aulet Unlim",
-   "reason": "Для устройств"
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
@@ -944,52 +927,57 @@
   {
    "operator": "activ",
    "name": "Aulet Unlim",
-   "reason": "Для устройств"
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Оптимальный +5",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Оптимальный +3",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Оптимальный +7",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Премиальный +3",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Премиальный +5",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Премиальный +7",
-   "reason": "activ Дома"
+   "reason": "домашний интернет — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Dala Ultra",
-   "reason": "для роутера (домашний интернет)"
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Dala Plus",
-   "reason": "для роутера (домашний интернет)"
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
   },
   {
    "operator": "activ",
    "name": "Ken dala Plus",
-   "reason": "для роутера (домашний интернет)"
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
+  },
+  {
+   "operator": "activ",
+   "name": "Кен дала",
+   "reason": "для роутера или дома — в разделе «Домашний интернет»"
   },
   {
    "operator": "Altel",

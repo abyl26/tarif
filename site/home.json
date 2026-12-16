@@ -1,0 +1,573 @@
+{
+ "updated": "16.12.2026 18:32",
+ "offers": [
+  {
+   "provider": "Казахтелеком",
+   "name": "Bereket",
+   "price": 13999,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": true,
+   "sims": 2,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 12 999 ₸/мес, первый месяц 6 500 ₸",
+    "2 SIM-карты activ: 250 мин и 60 ГБ",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Keremet Mobile",
+   "price": 10999,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": false,
+   "sims": 2,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 9 999 ₸/мес, первый месяц 5 000 ₸",
+    "2 SIM-карты activ: 300 мин и 100 ГБ",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Keremet TV",
+   "price": 9999,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 8 999 ₸/мес, первый месяц 4 500 ₸",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Shanyraq Plus",
+   "price": 12427,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": true,
+   "sims": 2,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 11 392 ₸/мес, первый месяц 5 696 ₸",
+    "2 SIM-карты activ: 250 мин и 60 ГБ",
+    "ADSL: скорость зависит от линии",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Shanyraq Mobile",
+   "price": 9321,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": false,
+   "sims": 2,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 8 285 ₸/мес, первый месяц 4 142 ₸",
+    "2 SIM-карты activ: 300 мин и 100 ГБ",
+    "ADSL: скорость зависит от линии",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Shanyraq TV",
+   "price": 8285,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/internet",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 7 249 ₸/мес, первый месяц 3 624 ₸",
+    "ADSL: скорость зависит от линии",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Интернет 1000",
+   "price": 20611,
+   "kind": "fiber",
+   "speed": 1000,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Интернет 500",
+   "price": 9999,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Интернет 200",
+   "price": 7999,
+   "kind": "fiber",
+   "speed": 200,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Интернет 100",
+   "price": 5799,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Домашний",
+   "price": 5696,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 1 год — 4 142 ₸/мес",
+    "Аренда оборудования оплачивается отдельно",
+    "ADSL: скорость зависит от линии"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Социальный",
+   "price": 3624,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://telecom.kz/ru/common/idnet",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Только для льготных категорий",
+    "Аренда оборудования оплачивается отдельно"
+   ],
+   "special": true
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Alem Plus",
+   "price": 11392,
+   "kind": "router",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/wireless",
+   "tv": true,
+   "sims": 1,
+   "traffic_gb": 500,
+   "notes": [
+    "Беспроводной интернет LTE через роутер",
+    "Аренда роутера оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Alem Mobile",
+   "price": 8285,
+   "kind": "router",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/wireless",
+   "tv": false,
+   "sims": 1,
+   "traffic_gb": 200,
+   "notes": [
+    "Беспроводной интернет LTE через роутер",
+    "Аренда роутера оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Alem TV",
+   "price": 8285,
+   "kind": "router",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/wireless",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": 300,
+   "notes": [
+    "Беспроводной интернет LTE через роутер",
+    "Аренда роутера оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Казахтелеком",
+   "name": "Alem",
+   "price": 6213,
+   "kind": "router",
+   "speed": null,
+   "url": "https://telecom.kz/ru/common/wireless",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": 200,
+   "notes": [
+    "Беспроводной интернет LTE через роутер",
+    "Аренда роутера оплачивается отдельно"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "BeeHome Plus",
+   "price": 7499,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 3 750 ₸"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "BeeHome TV Plus",
+   "price": 9499,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 4 750 ₸"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "Starlink Семья х2",
+   "price": 17999,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 2,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 14 399 ₸",
+    "Роутер включён в тариф",
+    "Мобильная связь Beeline: 2 ном., безлимитный интернет"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "Starlink Семья х4",
+   "price": 21999,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 4,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 17 599 ₸",
+    "Роутер включён в тариф",
+    "Мобильная связь Beeline: 4 ном., безлимитный интернет"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "Starlink Семья х6",
+   "price": 25999,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 6,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 20 799 ₸",
+    "Роутер включён в тариф",
+    "Мобильная связь Beeline: 6 ном., безлимитный интернет"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Beeline",
+   "name": "Мега за 12999",
+   "price": 12999,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://beeline.kz/ru/internet-home-tv-mobile",
+   "tv": true,
+   "sims": 1,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 3 мес. — 10 399 ₸",
+    "Роутер включён в тариф",
+    "Мобильная связь Beeline: 1 ном., безлимитный интернет"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Aulet Unlim",
+   "price": 5990,
+   "kind": "router",
+   "speed": 200,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "SIM-карта для роутера или модема, скорость не снижается"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Оптимальный +5",
+   "price": 7190,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 5,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 17 990 ₸",
+    "Мобильная связь activ: 5 ном., 300 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Оптимальный +3",
+   "price": 5990,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 3,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 14 990 ₸",
+    "Мобильная связь activ: 3 ном., 180 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Оптимальный +7",
+   "price": 9190,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 7,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 22 990 ₸",
+    "Мобильная связь activ: 7 ном., 400 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Премиальный +3",
+   "price": 6390,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 3,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 15 990 ₸",
+    "Мобильная связь activ: 3 ном., 180 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Премиальный +5",
+   "price": 7590,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 5,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 18 990 ₸",
+    "Мобильная связь activ: 5 ном., 300 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Премиальный +7",
+   "price": 9590,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 7,
+   "traffic_gb": null,
+   "notes": [
+    "Цена со скидкой, без скидки — 23 990 ₸",
+    "Мобильная связь activ: 7 ном., 400 ГБ на всех",
+    "Роутер включён в тариф"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Dala Ultra",
+   "price": 8490,
+   "kind": "router",
+   "speed": 50,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": 1000,
+   "notes": [
+    "Аренда роутера 500 ₸/мес"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Dala Plus",
+   "price": 7490,
+   "kind": "router",
+   "speed": 50,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": 500,
+   "notes": [
+    "Аренда роутера 500 ₸/мес"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Ken dala Plus",
+   "price": 5990,
+   "kind": "router",
+   "speed": 50,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Аренда роутера 500 ₸/мес"
+   ],
+   "special": false
+  },
+  {
+   "provider": "activ",
+   "name": "Кен дала",
+   "price": 5990,
+   "kind": "router",
+   "speed": null,
+   "url": "https://www.activ.kz/ru/tariffs",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Только для сельской местности"
+   ],
+   "special": true
+  },
+  {
+   "provider": "Altel",
+   "name": "Шаңырақ",
+   "price": 5490,
+   "kind": "router",
+   "speed": null,
+   "url": "https://altel.kz/new/tariffs/routers",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Первые 2 мес. — 2 990 ₸ (для новых клиентов)",
+    "Аренда роутера 2 000 ₸/мес",
+    "Безлимит в 5G, 4G и 3G"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Kcell",
+   "name": "Aulet Unlim",
+   "price": 5990,
+   "kind": "router",
+   "speed": 200,
+   "url": "https://www.kcell.kz/ru/tariffs",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "SIM-карта для роутера или модема, скорость не снижается"
+   ],
+   "special": false
+  }
+ ],
+ "stale": []
+}

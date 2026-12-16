@@ -36,6 +36,17 @@ h1 { font-size: clamp(34px, 6vw, 64px); line-height: 1.04; font-weight: 800; mar
 .lead { font-size: 21px; line-height: 1.5; color: var(--muted); margin: 0 0 36px; max-width: 40em; }
 
 /* Две колонки на компьютере: слева выбор, справа результат. */
+/* Вкладки: мобильная связь / домашний интернет. Выбранная — тёмная плашка. */
+.tabs { display: flex; gap: 6px; margin: 0 0 26px; padding: 5px; background: var(--card); border-radius: 16px; box-shadow: 0 0 0 1.5px var(--line) inset; width: fit-content; max-width: 100%; }
+.tabs button {
+  font: inherit; font-size: 19px; font-weight: 700; border: 0; background: none; color: var(--muted);
+  padding: 12px 22px; border-radius: 12px; cursor: pointer;
+}
+.tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
+.tabs button:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+[role="tabpanel"][hidden] { display: none; }
+.op-казахтелеком { background: #0072CE; }
+
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 
 #pick { background: var(--card); border-radius: 22px; padding: 28px 26px 10px; }
@@ -139,3 +150,8 @@ footer .made { margin-top: 20px; font-size: 19px; color: var(--ink); font-weight
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 .best .per { color: var(--muted); font-size: 18px; font-weight: 600; margin: -6px 0 14px; }
+
+@media (max-width: 520px) {
+  .tabs { width: 100%; }
+  .tabs button { flex: 1; font-size: 16px; padding: 11px 8px; }
+}

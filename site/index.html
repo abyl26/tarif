@@ -37,9 +37,14 @@
 
   <section class="hero">
     <h1 data-i18n="h1">Найдите самый дешёвый тариф связи под себя</h1>
-    <p class="lead" data-i18n="lead">Выберите, сколько нужно интернета и минут, что должно быть безлимитным и каких операторов сравнивать. Сравниваем тарифы шести операторов, цены с их сайтов обновляются каждый день.</p>
+    <p class="lead" data-i18n="lead2">Сравниваем мобильные тарифы шести операторов и домашний интернет. Цены берём с сайтов операторов и обновляем каждый день.</p>
   </section>
 
+  <nav class="tabs" role="tablist" aria-label="Раздел">
+    <button type="button" role="tab" id="t-mobile" aria-controls="tab-mobile" aria-selected="true" data-tab="mobile" data-i18n="tabMobile">Мобильная связь</button>
+    <button type="button" role="tab" id="t-home" aria-controls="tab-home" aria-selected="false" data-tab="home" data-i18n="tabHome">Домашний интернет</button>
+  </nav>
+  <div id="tab-mobile" role="tabpanel" aria-labelledby="t-mobile">
   <div class="layout">
     <form id="pick" aria-label="Что вам нужно">
       <fieldset>
@@ -130,7 +135,6 @@
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Студент</a><span class="note">Молодёжный: есть ограничения по возрасту</span></th><td>25 ГБ</td><td>250 мин</td><td class="num">2 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 4990</a></th><td>20 ГБ</td><td>100 мин</td><td class="num">4 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Имба Junior</a><span class="note">Безлимит в 5G; Молодёжный: есть ограничения по возрасту</span></th><td>20 ГБ</td><td>30 мин</td><td class="num">4 990 ₸</td></tr>
-<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Кен дала</a><span class="note">Только для сельской местности</span></th><td>безлимит</td><td>—</td><td class="num">5 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 6990</a></th><td>безлимит</td><td>200 мин</td><td class="num">6 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Лучше за 9990</a></th><td>безлимит</td><td>300 мин</td><td class="num">9 990 ₸</td></tr>
 <tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Семейный 3</a><span class="note">Семейный: на 3 чел., минуты и гигабайты общие; С 05.01.27 цена станет 15 390 ₸</span></th><td>безлимит</td><td>300 мин</td><td class="num">12 690 ₸</td></tr>
@@ -156,11 +160,108 @@
 <!--/TABLE--></tbody>
       </table>
     </div>
-    <p class="hint" data-i18n="total">Всего тарифов в таблице: <span id="count"><!--COUNT-->36<!--/COUNT--></span></p>
+    <p class="hint" data-i18n="total">Всего тарифов в таблице: <span id="count"><!--COUNT-->35<!--/COUNT--></span></p>
   </section>
+  </div>
+
+  <div id="tab-home" role="tabpanel" aria-labelledby="t-home" hidden>
+    <div class="layout">
+      <form id="pickHome" aria-label="Домашний интернет">
+        <fieldset>
+          <legend><b>1</b> <span data-i18n="h1s">Как подключить</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="kind" value="any" checked><span data-i18n="kAny">Любой способ</span></label>
+            <label><input type="radio" name="kind" value="wire"><span data-i18n="kWire">Провод в квартиру</span></label>
+            <label><input type="radio" name="kind" value="router"><span data-i18n="kRouter">Роутер с SIM-картой</span></label>
+          </div>
+          <p class="hint" data-i18n="kHint">Роутер с SIM-картой работает без провода: подходит для частного дома, села или съёмной квартиры. Нужен тариф именно для роутера, а сам роутер — без привязки к оператору.</p>
+        </fieldset>
+        <fieldset>
+          <legend><b>2</b> <span data-i18n="h2s">Скорость не меньше</span></legend>
+          <div class="chips">
+            <label><input type="radio" name="speed" value="0" checked><span data-i18n="sAny">Любая</span></label>
+            <label><input type="radio" name="speed" value="100"><span data-i18n-mb="100">100 Мбит/с</span></label>
+            <label><input type="radio" name="speed" value="300"><span data-i18n-mb="300">300 Мбит/с</span></label>
+            <label><input type="radio" name="speed" value="500"><span data-i18n-mb="500">500 Мбит/с</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><b>3</b> <span data-i18n="h3s">Что ещё нужно</span></legend>
+          <div class="chips multi">
+            <label><input type="checkbox" name="with" value="tv"><span data-i18n="wTv">Телевидение</span></label>
+            <label><input type="checkbox" name="with" value="mobile"><span data-i18n="wMobile">Мобильная связь в пакете</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><b>4</b> <span data-i18n="h4s">Каких провайдеров сравнивать</span></legend>
+          <div class="ops">
+            <label><input type="checkbox" name="prov" value="Казахтелеком" checked><span class="badge op-казахтелеком">Казахтелеком</span></label>
+            <label><input type="checkbox" name="prov" value="Beeline" checked><span class="badge op-beeline">Beeline</span></label>
+            <label><input type="checkbox" name="prov" value="activ" checked><span class="badge op-activ">activ</span></label>
+            <label><input type="checkbox" name="prov" value="Kcell" checked><span class="badge op-kcell">Kcell</span></label>
+            <label><input type="checkbox" name="prov" value="Altel" checked><span class="badge op-altel">Altel</span></label>
+          </div>
+          <label class="check"><input type="checkbox" name="special"> <span data-i18n="special2">Показывать льготные и сельские тарифы</span></label>
+        </fieldset>
+      </form>
+      <section id="homeResult" aria-live="polite"></section>
+    </div>
+
+    <section class="all">
+      <h2 data-i18n="homeAllH">Весь домашний интернет</h2>
+      <p class="hint" data-i18n="homeAllHint">Цена — обычная за месяц, без контракта. Скидки первых месяцев и цены с контрактом указаны под названием. Подключат ли вас, зависит от адреса: проверьте его на сайте провайдера. Цены Казахтелекома и Beeline могут отличаться в разных городах.</p>
+      <div class="scroll">
+        <table>
+          <thead><tr><th scope="col" data-i18n="th1">Тариф</th><th scope="col" data-i18n="thWhat">Что входит</th><th scope="col" data-i18n="thSpeed">Скорость</th><th scope="col" class="num" data-i18n="th4">Цена</th></tr></thead>
+          <tbody id="homeTable"><!--HOMETABLE-->
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-казахтелеком">Казахтелеком</span></th></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Социальный</a><span class="note">Только для льготных категорий; Аренда оборудования оплачивается отдельно</span></th><td>оптика</td><td>до 100 Мбит/с</td><td class="num">3 624 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Домашний</a><span class="note">С контрактом на 1 год — 4 142 ₸/мес; Аренда оборудования оплачивается отдельно; ADSL: скорость зависит от линии</span></th><td>ADSL</td><td>—</td><td class="num">5 696 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Интернет 100</a><span class="note">Аренда оборудования оплачивается отдельно</span></th><td>оптика</td><td>до 100 Мбит/с</td><td class="num">5 799 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/wireless" rel="nofollow noopener" target="_blank">Alem</a><span class="note">Беспроводной интернет LTE через роутер; Аренда роутера оплачивается отдельно</span></th><td>роутер с SIM</td><td>—</td><td class="num">6 213 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Интернет 200</a><span class="note">Аренда оборудования оплачивается отдельно</span></th><td>оптика</td><td>до 200 Мбит/с</td><td class="num">7 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Shanyraq TV</a><span class="note">С контрактом на 3 года — 7 249 ₸/мес, первый месяц 3 624 ₸; ADSL: скорость зависит от линии; Аренда оборудования оплачивается отдельно</span></th><td>ADSL, ТВ</td><td>—</td><td class="num">8 285 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/wireless" rel="nofollow noopener" target="_blank">Alem Mobile</a><span class="note">Беспроводной интернет LTE через роутер; Аренда роутера оплачивается отдельно</span></th><td>роутер с SIM, 1 SIM</td><td>—</td><td class="num">8 285 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/wireless" rel="nofollow noopener" target="_blank">Alem TV</a><span class="note">Беспроводной интернет LTE через роутер; Аренда роутера оплачивается отдельно</span></th><td>роутер с SIM, ТВ</td><td>—</td><td class="num">8 285 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Shanyraq Mobile</a><span class="note">С контрактом на 3 года — 8 285 ₸/мес, первый месяц 4 142 ₸; 2 SIM-карты activ: 300 мин и 100 ГБ; ADSL: скорость зависит от линии; Аренда оборудования оплачивается отдельно</span></th><td>ADSL, 2 SIM</td><td>—</td><td class="num">9 321 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Keremet TV</a><span class="note">С контрактом на 3 года — 8 999 ₸/мес, первый месяц 4 500 ₸; Аренда оборудования оплачивается отдельно</span></th><td>оптика, ТВ</td><td>до 300 Мбит/с</td><td class="num">9 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Интернет 500</a><span class="note">Аренда оборудования оплачивается отдельно</span></th><td>оптика</td><td>до 500 Мбит/с</td><td class="num">9 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Keremet Mobile</a><span class="note">С контрактом на 3 года — 9 999 ₸/мес, первый месяц 5 000 ₸; 2 SIM-карты activ: 300 мин и 100 ГБ; Аренда оборудования оплачивается отдельно</span></th><td>оптика, 2 SIM</td><td>до 500 Мбит/с</td><td class="num">10 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/wireless" rel="nofollow noopener" target="_blank">Alem Plus</a><span class="note">Беспроводной интернет LTE через роутер; Аренда роутера оплачивается отдельно</span></th><td>роутер с SIM, ТВ, 1 SIM</td><td>—</td><td class="num">11 392 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Shanyraq Plus</a><span class="note">С контрактом на 3 года — 11 392 ₸/мес, первый месяц 5 696 ₸; 2 SIM-карты activ: 250 мин и 60 ГБ; ADSL: скорость зависит от линии; Аренда оборудования оплачивается отдельно</span></th><td>ADSL, ТВ, 2 SIM</td><td>—</td><td class="num">12 427 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/internet" rel="nofollow noopener" target="_blank">Bereket</a><span class="note">С контрактом на 3 года — 12 999 ₸/мес, первый месяц 6 500 ₸; 2 SIM-карты activ: 250 мин и 60 ГБ; Аренда оборудования оплачивается отдельно</span></th><td>оптика, ТВ, 2 SIM</td><td>до 500 Мбит/с</td><td class="num">13 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://telecom.kz/ru/common/idnet" rel="nofollow noopener" target="_blank">Интернет 1000</a><span class="note">Аренда оборудования оплачивается отдельно</span></th><td>оптика</td><td>до 1000 Мбит/с</td><td class="num">20 611 ₸</td></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-beeline">Beeline</span></th></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">BeeHome Plus</a><span class="note">Первые 3 мес. — 3 750 ₸</span></th><td>оптика, ТВ</td><td>до 300 Мбит/с</td><td class="num">7 499 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">BeeHome TV Plus</a><span class="note">Первые 3 мес. — 4 750 ₸</span></th><td>оптика, ТВ</td><td>до 300 Мбит/с</td><td class="num">9 499 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">Мега за 12999</a><span class="note">Первые 3 мес. — 10 399 ₸; Роутер включён в тариф; Мобильная связь Beeline: 1 ном., безлимитный интернет</span></th><td>оптика, ТВ, 1 SIM</td><td>до 300 Мбит/с</td><td class="num">12 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">Starlink Семья х2</a><span class="note">Первые 3 мес. — 14 399 ₸; Роутер включён в тариф; Мобильная связь Beeline: 2 ном., безлимитный интернет</span></th><td>оптика, ТВ, 2 SIM</td><td>до 300 Мбит/с</td><td class="num">17 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">Starlink Семья х4</a><span class="note">Первые 3 мес. — 17 599 ₸; Роутер включён в тариф; Мобильная связь Beeline: 4 ном., безлимитный интернет</span></th><td>оптика, ТВ, 4 SIM</td><td>до 300 Мбит/с</td><td class="num">21 999 ₸</td></tr>
+<tr><th scope="row"><a href="https://beeline.kz/ru/internet-home-tv-mobile" rel="nofollow noopener" target="_blank">Starlink Семья х6</a><span class="note">Первые 3 мес. — 20 799 ₸; Роутер включён в тариф; Мобильная связь Beeline: 6 ном., безлимитный интернет</span></th><td>оптика, ТВ, 6 SIM</td><td>до 300 Мбит/с</td><td class="num">25 999 ₸</td></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-activ">activ</span></th></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Aulet Unlim</a><span class="note">SIM-карта для роутера или модема, скорость не снижается</span></th><td>роутер с SIM</td><td>до 200 Мбит/с</td><td class="num">5 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Оптимальный +3</a><span class="note">Цена со скидкой, без скидки — 14 990 ₸; Мобильная связь activ: 3 ном., 180 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 3 SIM</td><td>до 300 Мбит/с</td><td class="num">5 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Ken dala Plus</a><span class="note">Аренда роутера 500 ₸/мес</span></th><td>роутер с SIM</td><td>до 50 Мбит/с</td><td class="num">5 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Кен дала</a><span class="note">Только для сельской местности</span></th><td>роутер с SIM</td><td>—</td><td class="num">5 990 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Премиальный +3</a><span class="note">Цена со скидкой, без скидки — 15 990 ₸; Мобильная связь activ: 3 ном., 180 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 3 SIM</td><td>до 500 Мбит/с</td><td class="num">6 390 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Оптимальный +5</a><span class="note">Цена со скидкой, без скидки — 17 990 ₸; Мобильная связь activ: 5 ном., 300 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 5 SIM</td><td>до 300 Мбит/с</td><td class="num">7 190 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Dala Plus</a><span class="note">Аренда роутера 500 ₸/мес</span></th><td>роутер с SIM, ТВ</td><td>до 50 Мбит/с</td><td class="num">7 490 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Премиальный +5</a><span class="note">Цена со скидкой, без скидки — 18 990 ₸; Мобильная связь activ: 5 ном., 300 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 5 SIM</td><td>до 500 Мбит/с</td><td class="num">7 590 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Dala Ultra</a><span class="note">Аренда роутера 500 ₸/мес</span></th><td>роутер с SIM, ТВ</td><td>до 50 Мбит/с</td><td class="num">8 490 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Оптимальный +7</a><span class="note">Цена со скидкой, без скидки — 22 990 ₸; Мобильная связь activ: 7 ном., 400 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 7 SIM</td><td>до 300 Мбит/с</td><td class="num">9 190 ₸</td></tr>
+<tr><th scope="row"><a href="https://www.activ.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Премиальный +7</a><span class="note">Цена со скидкой, без скидки — 23 990 ₸; Мобильная связь activ: 7 ном., 400 ГБ на всех; Роутер включён в тариф</span></th><td>оптика, 7 SIM</td><td>до 500 Мбит/с</td><td class="num">9 590 ₸</td></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-kcell">Kcell</span></th></tr>
+<tr><th scope="row"><a href="https://www.kcell.kz/ru/tariffs" rel="nofollow noopener" target="_blank">Aulet Unlim</a><span class="note">SIM-карта для роутера или модема, скорость не снижается</span></th><td>роутер с SIM</td><td>до 200 Мбит/с</td><td class="num">5 990 ₸</td></tr>
+<tr class="op"><th colspan="4" scope="rowgroup"><span class="badge op-altel">Altel</span></th></tr>
+<tr><th scope="row"><a href="https://altel.kz/new/tariffs/routers" rel="nofollow noopener" target="_blank">Шаңырақ</a><span class="note">Первые 2 мес. — 2 990 ₸ (для новых клиентов); Аренда роутера 2 000 ₸/мес; Безлимит в 5G, 4G и 3G</span></th><td>роутер с SIM</td><td>—</td><td class="num">5 490 ₸</td></tr>
+<!--/HOMETABLE--></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
 
   <footer>
-    <p data-i18n="foot1">Цены взяты с сайтов операторов <span id="updated"><!--UPDATED-->16.12.2026 18:15<!--/UPDATED--></span> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
+    <p data-i18n="foot1">Цены взяты с сайтов операторов <span id="updated"><!--UPDATED-->16.12.2026 18:32<!--/UPDATED--></span> (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.</p>
     <p data-i18n="foot2">Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.</p>
     <p class="made"><span data-i18n="made">Арзан делает</span> <a href="https://github.com/abyl26" rel="noopener" target="_blank" data-i18n="author">Абылай</a></p>
   </footer>

@@ -137,7 +137,10 @@ def parse_kcell_like(data: dict, operator: str, site: str) -> list[Tariff]:
         unit = ((p.get("unit") or {}).get("name") or "").lower()
         details = [d for w in p["widgets"] if w["widget_type"]["code"] == "details_list" for d in w["widget_detail"]]
         alltext = " ".join(f"{d.get('title') or ''} {d.get('description') or ''}" for d in details)
-        if filt in SKIP_FILTERS:
+        if filt == "activ Дома":
+            skip(operator, p["name"], "домашний интернет — в разделе «Домашний интернет»")
+            continue
+        if filt in SKIP_FILTERS and not re.search(r"роутер", alltext, re.I):
             skip(operator, p["name"], filt)
             continue
         if not p.get("cost"):
@@ -146,8 +149,8 @@ def parse_kcell_like(data: dict, operator: str, site: str) -> list[Tariff]:
         if "год" in unit:
             skip(operator, p["name"], "оплата за год")
             continue
-        if re.search(r"роутер", alltext, re.I):
-            skip(operator, p["name"], "для роутера (домашний интернет)")
+        if re.search(r"роутер|для села", alltext, re.I):
+            skip(operator, p["name"], "для роутера или дома — в разделе «Домашний интернет»")
             continue
         gb_vals, minutes, onnet, notes, people = [], None, False, [], 1
         for w in p["widgets"]:

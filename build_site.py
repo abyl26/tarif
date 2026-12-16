@@ -18,6 +18,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 
+import home as hm
 import operators as op
 
 SITE = Path(__file__).parent / "site"
@@ -59,17 +60,44 @@ def render_table(tariffs: list[dict]) -> str:
     return "\n".join(rows)
 
 
+HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel"]
+KIND = {"fiber": "оптика", "adsl": "ADSL", "router": "роутер с SIM"}
+
+
+def render_home_table(offers: list[dict]) -> str:
+    rows = []
+    for provider in HOME_ORDER:
+        group = sorted((o for o in offers if o["provider"] == provider), key=lambda o: o["price"])
+        if not group:
+            continue
+        rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">'
+                    f'<span class="badge op-{provider.lower()}">{escape(provider)}</span></th></tr>')
+        for o in group:
+            extra = [KIND[o["kind"]]] + (["ТВ"] if o["tv"] else []) + ([f"{o['sims']} SIM"] if o["sims"] else [])
+            note = f'<span class="note">{escape("; ".join(o["notes"]))}</span>' if o["notes"] else ""
+            speed = f"до {o['speed']} Мбит/с" if o["speed"] else "—"
+            rows.append(
+                "<tr>"
+                f'<th scope="row"><a href="{escape(o["url"])}" rel="nofollow noopener" target="_blank">{escape(o["name"])}</a>{note}</th>'
+                f"<td>{escape(', '.join(extra))}</td><td>{speed}</td>"
+                f'<td class="num">{fmt_price(o["price"])}</td>'
+                "</tr>"
+            )
+    return "\n".join(rows)
+
+
 def fill(html: str, marker: str, content: str) -> str:
     return re.sub(rf"(<!--{marker}-->).*?(<!--/{marker}-->)",
                   lambda m: m.group(1) + content + m.group(2), html, flags=re.S)
 
 
-def merge_with_old(new: list[dict], errors: dict[str, str]) -> list[dict]:
-    old_file = SITE / "data.json"
+def merge_with_old(new: list[dict], errors: dict[str, str], file: str = "data.json",
+                   key: str = "tariffs", who: str = "operator") -> list[dict]:
+    old_file = SITE / file
     if not errors or not old_file.exists():
         return new
-    old = json.loads(old_file.read_text(encoding="utf-8")).get("tariffs", [])
-    return new + [t for t in old if t["operator"] in errors]
+    old = json.loads(old_file.read_text(encoding="utf-8")).get(key, [])
+    return new + [t for t in old if t[who] in errors]
 
 
 def report(data: list[dict], errors: dict[str, str]) -> None:
@@ -105,6 +133,10 @@ def main() -> int:
         return 1
 
     report(data, errors)
+    offers, home_errors = hm.collect_home()
+    home = merge_with_old([o.to_json() for o in offers], home_errors, "home.json", "offers", "provider")
+    for name, err in home_errors.items():
+        print(f"ВНИМАНИЕ (домашний интернет): {name} — {err}", file=sys.stderr)
     now = datetime.now(ALMATY)
     updated = now.strftime("%d.%m.%Y %H:%M")
     skipped = [{"operator": o, "name": n, "reason": r} for o, n, r in op.SKIPPED]
@@ -112,10 +144,15 @@ def main() -> int:
         {"updated": updated, "tariffs": data, "stale": sorted(errors), "skipped": skipped},
         ensure_ascii=False, allow_nan=False, indent=1), encoding="utf-8")
 
+    (SITE / "home.json").write_text(json.dumps(
+        {"updated": updated, "offers": home, "stale": sorted(home_errors)},
+        ensure_ascii=False, allow_nan=False, indent=1), encoding="utf-8")
+
     index = SITE / "index.html"
     html = index.read_text(encoding="utf-8")
     html = fill(html, "TABLE", "\n" + render_table(data) + "\n")
     html = fill(html, "UPDATED", updated)
+    html = fill(html, "HOMETABLE", "\n" + render_home_table(home) + "\n")
     html = fill(html, "COUNT", str(sum(1 for t in data if t.get("in_table", True))))
     index.write_text(html, encoding="utf-8")
 

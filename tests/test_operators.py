@@ -34,7 +34,7 @@ class ParseTest(unittest.TestCase):
         self.assertIn("С 05.01.27 цена станет 15 390 ₸", f.notes)
         self.assertEqual(t["Семейный 7+"].people, 7)
         skipped = {n: r for _, n, r in o.SKIPPED}
-        self.assertEqual(skipped["Dala Ultra"], "для роутера (домашний интернет)")
+        self.assertEqual(skipped["Dala Ultra"], "для роутера или дома — в разделе «Домашний интернет»")
         self.assertEqual(skipped["Простой"], "без абонплаты")
         self.assertTrue(t["Студент"].special)
         self.assertFalse(t["Лучше за 6990"].special)

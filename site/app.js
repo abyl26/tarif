@@ -43,8 +43,24 @@ function pick(tariffs, need) {
     .sort((a, b) => a.total - b.total || amount(b.gb) - amount(a.gb));
 }
 
+// Домашний интернет: способ подключения, скорость не ниже нужной, ТВ и
+// мобильная связь, если отмечены. Без указанной скорости тариф подходит,
+// только когда скорость не важна.
+const HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel"];
+
+function pickHome(offers, need) {
+  return offers
+    .filter((o) => need.special || !o.special)
+    .filter((o) => !need.provs || need.provs.includes(o.provider))
+    .filter((o) => need.kind === "any" || (need.kind === "router" ? o.kind === "router" : o.kind !== "router"))
+    .filter((o) => !need.speed || (o.speed || 0) >= need.speed)
+    .filter((o) => !need.with.includes("tv") || o.tv)
+    .filter((o) => !need.with.includes("mobile") || o.sims > 0)
+    .sort((a, b) => a.price - b.price || (b.speed || 0) - (a.speed || 0));
+}
+
 if (typeof module !== "undefined") {
-  module.exports = { pick, amount };
+  module.exports = { pick, amount, pickHome };
 } else {
   let lang = "ru";
   let data = null;
@@ -137,6 +153,102 @@ if (typeof module !== "undefined") {
     };
   }
 
+  let home = null;
+  const kindName = (k) => T({ fiber: "kindFiber", adsl: "kindAdsl", router: "kindRouter" }[k]);
+  const hName = (s) => (lang === "en" ? s.replace("Семья", "Family").replace("Оптимальный", "Optimal").replace("Премиальный", "Premium").replace("Интернет", "Internet").replace("Домашний", "Home").replace("Социальный", "Social").replace("Кен дала", "Ken dala") : s);
+
+  function homeFacts(o) {
+    const out = [kindName(o.kind), o.speed ? T("hSpeed", { x: o.speed }) : T("hNoSpeed")];
+    if (o.traffic_gb) out.push(T("hTraffic", { x: o.traffic_gb }));
+    else if (o.kind === "router") out.push(T("hUnl"));
+    if (o.tv) out.push(T("hTv"));
+    if (o.sims) out.push(T("hSims", { n: o.sims }));
+    return out;
+  }
+
+  function renderHome(list, need) {
+    if (!need.provs.length) return `<p class="empty">${esc(T("noProv"))}</p>`;
+    if (!list.length) {
+      const tips = [];
+      if (need.speed) tips.push(T("tipSpeed"));
+      if (need.with.length) tips.push(T("tipWith"));
+      if (need.kind !== "any") tips.push(T("tipKind"));
+      if (need.provs.length < HOME_ORDER.length) tips.push(T("tipOps"));
+      if (!need.special) tips.push(T("tipSpecial"));
+      return `<p class="empty">${esc(T("noneHome", { tips: tips.join(", ") }))}</p>`;
+    }
+    const [best, ...rest] = list;
+    const notes = best.notes.length ? `<ul class="notes">${best.notes.map((n) => `<li>${esc(note(n))}</li>`).join("")}</ul>` : "";
+    let html = `<p class="count">${esc(T("count", { n: list.length }))}</p>
+    <article class="best">
+      <p class="label">${esc(T("best"))}</p>
+      <div class="head">${badge(best.provider)}<h2>${esc(hName(best.name))}</h2></div>
+      <p class="price">${price(best.price)} <small>${esc(T("month"))}</small></p>
+      <ul class="facts">${homeFacts(best).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
+      ${notes}
+      <a class="go" href="${esc(best.url)}" target="_blank" rel="nofollow noopener">${esc(T("checkAddr", { op: best.provider }))}</a>
+    </article>`;
+    if (rest.length) {
+      html += `<div class="others"><h3>${esc(T("others"))}</h3><ol>${rest.slice(0, 8).map((o) => `<li>
+        ${badge(o.provider)}
+        <span class="n"><a href="${esc(o.url)}" target="_blank" rel="nofollow noopener">${esc(hName(o.name))}</a>
+          <span class="d">${esc(homeFacts(o).join(", "))}</span></span>
+        <span class="p">${price(o.price)}<span>+${price(o.price - best.price)}</span></span>
+      </li>`).join("")}</ol></div>`;
+    }
+    return html;
+  }
+
+  function renderHomeTable(offers) {
+    const rows = [];
+    for (const pr of HOME_ORDER) {
+      const group = offers.filter((o) => o.provider === pr).sort((a, b) => a.price - b.price);
+      if (!group.length) continue;
+      rows.push(`<tr class="op"><th colspan="4" scope="rowgroup">${badge(pr)}</th></tr>`);
+      for (const o of group) {
+        const n = o.notes.length ? `<span class="note">${esc(o.notes.map(note).join("; "))}</span>` : "";
+        const what = [kindName(o.kind), ...(o.tv ? [T("hTv")] : []), ...(o.sims ? [`${o.sims} SIM`] : [])].join(", ");
+        rows.push(`<tr><th scope="row"><a href="${esc(o.url)}" rel="nofollow noopener" target="_blank">${esc(hName(o.name))}</a>${n}</th>` +
+          `<td>${esc(what)}</td><td>${esc(o.speed ? T("hSpeed", { x: o.speed }) : "—")}</td><td class="num">${price(o.price)}</td></tr>`);
+      }
+    }
+    return rows.join("\n");
+  }
+
+  function readHome(f0) {
+    const f = new FormData(f0);
+    return {
+      kind: f.get("kind") || "any",
+      speed: Number(f.get("speed") || 0),
+      with: f.getAll("with"),
+      provs: f.getAll("prov"),
+      special: f.get("special") === "on",
+    };
+  }
+
+  const formHome = document.getElementById("pickHome");
+  const outHome = document.getElementById("homeResult");
+  function updateHome() {
+    if (!home) return;
+    outHome.innerHTML = renderHome(pickHome(home.offers, readHome(formHome)), readHome(formHome));
+  }
+  formHome.addEventListener("change", updateHome);
+
+  function showTab(tab) {
+    for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+    document.getElementById("tab-mobile").hidden = tab !== "mobile";
+    document.getElementById("tab-home").hidden = tab !== "home";
+  }
+  for (const b of document.querySelectorAll("[data-tab]")) {
+    b.addEventListener("click", () => {
+      showTab(b.dataset.tab);
+      const url = new URL(location.href);
+      if (b.dataset.tab === "home") url.hash = "home"; else url.hash = "";
+      history.replaceState(null, "", url);
+    });
+  }
+  if (location.hash === "#home") showTab("home");
+
   const form = document.getElementById("pick");
   const out = document.getElementById("result");
   const count = document.getElementById("count").textContent;
@@ -161,6 +273,9 @@ if (typeof module !== "undefined") {
     for (const el of document.querySelectorAll("[data-i18n-gb]")) el.textContent = `${el.dataset.i18nGb} ${T("gb")}`;
     for (const el of document.querySelectorAll("[data-i18n-min]")) el.textContent = `${el.dataset.i18nMin} ${T("min")}`;
     for (const el of document.querySelectorAll("[data-i18n-ppl]")) el.textContent = T("ppl", { n: el.dataset.i18nPpl });
+    for (const el of document.querySelectorAll("[data-i18n-mb]")) el.textContent = `${el.dataset.i18nMb} ${T("mb")}`;
+    if (home) document.getElementById("homeTable").innerHTML = renderHomeTable(home.offers);
+    updateHome();
     for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     if (data) document.getElementById("table").innerHTML = renderTable(data.tariffs);
     update();
@@ -185,4 +300,8 @@ if (typeof module !== "undefined") {
     .then((r) => r.json())
     .then((d) => { data = d; applyLang(lang); })
     .catch(() => { out.innerHTML = `<p class="empty">${esc(T("loadErr"))}</p>`; });
+  fetch("home.json", { cache: "no-cache" })
+    .then((r) => r.json())
+    .then((d) => { home = d; applyLang(lang); })
+    .catch(() => { outHome.innerHTML = `<p class="empty">${esc(T("loadErr"))}</p>`; });
 }
