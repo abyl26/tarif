@@ -60,30 +60,64 @@ def render_table(tariffs: list[dict]) -> str:
     return "\n".join(rows)
 
 
-HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel"]
-KIND = {"fiber": "оптика", "adsl": "ADSL", "router": "роутер с SIM"}
+HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS", "Transtelecom"]
+KIND = {"fiber": "Оптика", "adsl": "ADSL, телефонный провод", "router": "Роутер с SIM"}
+NOTE_KIND = [  # как в app.js: группы примечаний на карточке
+    ("save", "Можно дешевле", r"^(Первые|По акции|Цена со скидкой|С контрактом|Без скидки)"),
+    ("pay", "Доплата", r"^(Аренда|Роутер —)"),
+    ("warn", "Важно", r"^(Только|ADSL|Беспроводной|Цена и способ|Очень низкая)"),
+    ("inc", "Входит", r""),
+]
+
+
+def home_card(o: dict) -> str:
+    facts = [KIND[o["kind"]]]
+    if o["speed"]:
+        facts.append(f"до {o['speed']} Мбит/с")
+    elif o["kind"] != "adsl":
+        facts.append("скорость не указана")
+    if o.get("traffic_gb"):
+        facts.append(f"до {o['traffic_gb']} ГБ в месяц")
+    elif o["kind"] == "router":
+        facts.append("Без лимита трафика")
+    if o["tv"]:
+        facts.append("Телевидение")
+    if o["sims"]:
+        facts.append(f"Мобильная связь: {o['sims']} ном.")
+    groups = {k: [] for k, _, _ in NOTE_KIND}
+    for n in o["notes"]:
+        k = next(k for k, _, rx in NOTE_KIND if re.search(rx, n))
+        groups[k].append(n)
+    notes = "".join(
+        f'<div class="{k}"><dt>{label}</dt><dd>{"<br>".join(escape(n) for n in groups[k])}</dd></div>'
+        for k, label, _ in NOTE_KIND if groups[k])
+    return (f'<li class="hcard k-{o["kind"]}"><div class="hc-top">'
+            f'<a class="hc-name" href="{escape(o["url"])}" rel="nofollow noopener" target="_blank">{escape(o["name"])}</a>'
+            f'<p class="hc-price">{fmt_price(o["price"])}<small>в месяц</small></p></div>'
+            f'<ul class="hc-facts">{"".join(f"<li>{escape(f)}</li>" for f in facts)}</ul>'
+            + (f'<dl class="hc-notes">{notes}</dl>' if notes else "") + "</li>")
 
 
 def render_home_table(offers: list[dict]) -> str:
-    rows = []
+    out = []
     for provider in HOME_ORDER:
         group = sorted((o for o in offers if o["provider"] == provider), key=lambda o: o["price"])
         if not group:
             continue
-        rows.append(f'<tr class="op"><th colspan="4" scope="rowgroup">'
-                    f'<span class="badge op-{provider.lower()}">{escape(provider)}</span></th></tr>')
-        for o in group:
-            extra = [KIND[o["kind"]]] + (["ТВ"] if o["tv"] else []) + ([f"{o['sims']} SIM"] if o["sims"] else [])
-            note = f'<span class="note">{escape("; ".join(o["notes"]))}</span>' if o["notes"] else ""
-            speed = f"до {o['speed']} Мбит/с" if o["speed"] else "—"
-            rows.append(
-                "<tr>"
-                f'<th scope="row"><a href="{escape(o["url"])}" rel="nofollow noopener" target="_blank">{escape(o["name"])}</a>{note}</th>'
-                f"<td>{escape(', '.join(extra))}</td><td>{speed}</td>"
-                f'<td class="num">{fmt_price(o["price"])}</td>'
-                "</tr>"
-            )
-    return "\n".join(rows)
+        out.append(f'<li class="hgroup"><h3><span class="badge op-{provider.lower()}">{escape(provider)}</span>'
+                   f'<span class="hg-n">{len(group)}</span></h3><ul>' + "".join(home_card(o) for o in group) + "</ul></li>")
+    return "\n".join(out)
+
+
+def bust(html: str) -> str:
+    """Добавляет к app.js, i18n.js и style.css метку версии: после обновления
+    браузер не возьмёт старый файл из кэша."""
+    import hashlib
+    def ver(m):
+        name = m.group(2)
+        h = hashlib.sha1((SITE / name).read_bytes()).hexdigest()[:8]
+        return f'{m.group(1)}="{name}?v={h}"'
+    return re.sub(r'(src|href)="(app\.js|i18n\.js|style\.css)(?:\?v=\w+)?"', ver, html)
 
 
 def fill(html: str, marker: str, content: str) -> str:
@@ -152,6 +186,7 @@ def main() -> int:
     html = index.read_text(encoding="utf-8")
     html = fill(html, "TABLE", "\n" + render_table(data) + "\n")
     html = fill(html, "UPDATED", updated)
+    html = bust(html)
     html = fill(html, "HOMETABLE", "\n" + render_home_table(home) + "\n")
     html = fill(html, "COUNT", str(sum(1 for t in data if t.get("in_table", True))))
     index.write_text(html, encoding="utf-8")

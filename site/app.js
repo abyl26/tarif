@@ -46,7 +46,7 @@ function pick(tariffs, need) {
 // Домашний интернет: способ подключения, скорость не ниже нужной, ТВ и
 // мобильная связь, если отмечены. Без указанной скорости тариф подходит,
 // только когда скорость не важна.
-const HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel"];
+const HOME_ORDER = ["Казахтелеком", "Beeline", "activ", "Kcell", "Altel", "almaPLUS", "Transtelecom"];
 
 function pickHome(offers, need) {
   return offers
@@ -158,7 +158,9 @@ if (typeof module !== "undefined") {
   const hName = (s) => (lang === "en" ? s.replace("Семья", "Family").replace("Оптимальный", "Optimal").replace("Премиальный", "Premium").replace("Интернет", "Internet").replace("Домашний", "Home").replace("Социальный", "Social").replace("Кен дала", "Ken dala") : s);
 
   function homeFacts(o) {
-    const out = [kindName(o.kind), o.speed ? T("hSpeed", { x: o.speed }) : T("hNoSpeed")];
+    const out = [kindName(o.kind)];
+    if (o.speed) out.push(T("hSpeed", { x: o.speed }));
+    else if (o.kind !== "adsl") out.push(T("hNoSpeed"));
     if (o.traffic_gb) out.push(T("hTraffic", { x: o.traffic_gb }));
     else if (o.kind === "router") out.push(T("hUnl"));
     if (o.tv) out.push(T("hTv"));
@@ -178,7 +180,7 @@ if (typeof module !== "undefined") {
       return `<p class="empty">${esc(T("noneHome", { tips: tips.join(", ") }))}</p>`;
     }
     const [best, ...rest] = list;
-    const notes = best.notes.length ? `<ul class="notes">${best.notes.map((n) => `<li>${esc(note(n))}</li>`).join("")}</ul>` : "";
+    const notes = homeNotes(best);
     let html = `<p class="count">${esc(T("count", { n: list.length }))}</p>
     <article class="best">
       <p class="label">${esc(T("best"))}</p>
@@ -199,20 +201,38 @@ if (typeof module !== "undefined") {
     return html;
   }
 
+  // Примечания на карточке делим на группы, чтобы сразу было видно,
+  // где можно сэкономить, а где придётся доплатить.
+  const NOTE_KIND = [
+    ["save", "lSave", /^(Первые|По акции|Цена со скидкой|С контрактом|Без скидки)/],
+    ["pay", "lPay", /^(Аренда|Роутер —)/],
+    ["warn", "lWarn", /^(Только|ADSL|Беспроводной|Цена и способ|Очень низкая)/],
+    ["inc", "lInc", /(?:)/],
+  ];
+  function homeNotes(o) {
+    const groups = Object.fromEntries(NOTE_KIND.map(([k]) => [k, []]));
+    for (const n of o.notes) groups[NOTE_KIND.find(([, , re]) => re.test(n))[0]].push(note(n));
+    const html = NOTE_KIND.filter(([k]) => groups[k].length)
+      .map(([k, l]) => `<div class="${k}"><dt>${esc(T(l))}</dt><dd>${groups[k].map(esc).join("<br>")}</dd></div>`).join("");
+    return html ? `<dl class="hc-notes">${html}</dl>` : "";
+  }
+
+  function homeCard(o) {
+    return `<li class="hcard k-${esc(o.kind)}"><div class="hc-top">
+      <a class="hc-name" href="${esc(o.url)}" rel="nofollow noopener" target="_blank">${esc(hName(o.name))}</a>
+      <p class="hc-price">${price(o.price)}<small>${esc(T("month"))}</small></p></div>
+      <ul class="hc-facts">${homeFacts(o).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>${homeNotes(o)}</li>`;
+  }
+
   function renderHomeTable(offers) {
-    const rows = [];
+    const out = [];
     for (const pr of HOME_ORDER) {
       const group = offers.filter((o) => o.provider === pr).sort((a, b) => a.price - b.price);
       if (!group.length) continue;
-      rows.push(`<tr class="op"><th colspan="4" scope="rowgroup">${badge(pr)}</th></tr>`);
-      for (const o of group) {
-        const n = o.notes.length ? `<span class="note">${esc(o.notes.map(note).join("; "))}</span>` : "";
-        const what = [kindName(o.kind), ...(o.tv ? [T("hTv")] : []), ...(o.sims ? [`${o.sims} SIM`] : [])].join(", ");
-        rows.push(`<tr><th scope="row"><a href="${esc(o.url)}" rel="nofollow noopener" target="_blank">${esc(hName(o.name))}</a>${n}</th>` +
-          `<td>${esc(what)}</td><td>${esc(o.speed ? T("hSpeed", { x: o.speed }) : "—")}</td><td class="num">${price(o.price)}</td></tr>`);
-      }
+      const more = group.length > 4 ? `<button type="button" class="more" aria-expanded="false">${esc(T("showAll", { n: group.length }))}</button>` : "";
+      out.push(`<li class="hgroup${more ? " short" : ""}"><h3>${badge(pr)}<span class="hg-n">${group.length}</span></h3><ul>${group.map(homeCard).join("")}</ul>${more}</li>`);
     }
-    return rows.join("\n");
+    return out.join("\n");
   }
 
   function readHome(f0) {
@@ -233,6 +253,14 @@ if (typeof module !== "undefined") {
     outHome.innerHTML = renderHome(pickHome(home.offers, readHome(formHome)), readHome(formHome));
   }
   formHome.addEventListener("change", updateHome);
+  document.getElementById("homeTable").addEventListener("click", (e) => {
+    const b = e.target.closest(".more");
+    if (!b) return;
+    const g = b.closest(".hgroup");
+    const open = g.classList.toggle("short") === false;
+    b.setAttribute("aria-expanded", String(open));
+    b.textContent = open ? T("showLess") : T("showAll", { n: g.querySelectorAll(".hcard").length });
+  });
 
   function showTab(tab) {
     for (const b of document.querySelectorAll("[data-tab]")) b.setAttribute("aria-selected", String(b.dataset.tab === tab));

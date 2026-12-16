@@ -1,5 +1,5 @@
 {
- "updated": "16.12.2026 18:32",
+ "updated": "16.12.2026 18:47",
  "offers": [
   {
    "provider": "Казахтелеком",
@@ -550,6 +550,718 @@
     "Первые 2 мес. — 2 990 ₸ (для новых клиентов)",
     "Аренда роутера 2 000 ₸/мес",
     "Безлимит в 5G, 4G и 3G"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jol 300",
+   "price": 7490,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jol 500",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet 100",
+   "price": 5490,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet 300",
+   "price": 5990,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jaylı 100",
+   "price": 7100,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet 500",
+   "price": 6490,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jaylı 500",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl 100",
+   "price": 7690,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "UIDE 150",
+   "price": 6990,
+   "kind": "fiber",
+   "speed": 150,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet Home 100",
+   "price": 6200,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl 300",
+   "price": 8190,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "UIDE 350",
+   "price": 7490,
+   "kind": "fiber",
+   "speed": 350,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet Home 300",
+   "price": 6790,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl 500",
+   "price": 8690,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "UIDE 550",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 550,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "jet Home 500",
+   "price": 7290,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "alem S",
+   "price": 9190,
+   "kind": "fiber",
+   "speed": 150,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl HOME 100",
+   "price": 8490,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "alem M",
+   "price": 9690,
+   "kind": "fiber",
+   "speed": 350,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl HOME 300",
+   "price": 8990,
+   "kind": "fiber",
+   "speed": 300,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "alem L",
+   "price": 10190,
+   "kind": "fiber",
+   "speed": 550,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "almaPLUS",
+   "name": "asyl HOME 500",
+   "price": 9490,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://alma.plus/tariffs/combo/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Умный дом AlmaHome в комплекте",
+    "Онлайн-кинотеатры в комплекте",
+    "Роутер — в аренду или в рассрочку"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1, 100 Мбит/с (FTTB)",
+   "price": 6990,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 090 ₸/мес",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1, 100 Мбит/с (FTTB)",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 7 090 ₸/мес",
+    "Домашний телефон в комплекте",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1 (ADSL)",
+   "price": 5990,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 5 090 ₸/мес",
+    "ADSL: скорость зависит от линии",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1 (ADSL)",
+   "price": 6990,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 090 ₸/мес",
+    "ADSL: скорость зависит от линии",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1, 100 Мбит/с (GPON)",
+   "price": 6990,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 5 490 ₸/мес",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1, 200 Мбит/с (GPON)",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 200,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 490 ₸/мес",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1, 500 Мбит/с (GPON)",
+   "price": 8990,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 7 490 ₸/мес",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 2в1, 700 Мбит/с (GPON)",
+   "price": 9990,
+   "kind": "fiber",
+   "speed": 700,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 8 490 ₸/мес",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1, 100 Мбит/с (GPON)",
+   "price": 7990,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 490 ₸/мес",
+    "Домашний телефон в комплекте",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1, 200 Мбит/с (GPON)",
+   "price": 8490,
+   "kind": "fiber",
+   "speed": 200,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 990 ₸/мес",
+    "Домашний телефон в комплекте",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1, 500 Мбит/с (GPON)",
+   "price": 9490,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 7 990 ₸/мес",
+    "Домашний телефон в комплекте",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "TTC BOX 3в1, 700 Мбит/с (GPON)",
+   "price": 10450,
+   "kind": "fiber",
+   "speed": 700,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": true,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 8 950 ₸/мес",
+    "Домашний телефон в комплекте",
+    "Аренда роутера и ТВ-приставки — по 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 40 Мбит/с (FTTB)",
+   "price": 4500,
+   "kind": "fiber",
+   "speed": 40,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 3 000 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 100 Мбит/с (FTTB)",
+   "price": 5500,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 4 000 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 200 Мбит/с (FTTB)",
+   "price": 7000,
+   "kind": "fiber",
+   "speed": 200,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 5 500 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 1 Мбит/с (ADSL)",
+   "price": 2500,
+   "kind": "adsl",
+   "speed": 1,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "Очень низкая скорость — подойдёт только для почты и мессенджеров",
+    "ADSL: скорость зависит от линии",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": true
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет (ADSL)",
+   "price": 4500,
+   "kind": "adsl",
+   "speed": null,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "ADSL: скорость зависит от линии",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 100 Мбит/с (GPON)",
+   "price": 6000,
+   "kind": "fiber",
+   "speed": 100,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 4 500 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 200 Мбит/с (GPON)",
+   "price": 7000,
+   "kind": "fiber",
+   "speed": 200,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 5 500 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 500 Мбит/с (GPON)",
+   "price": 8000,
+   "kind": "fiber",
+   "speed": 500,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 6 500 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
+   ],
+   "special": false
+  },
+  {
+   "provider": "Transtelecom",
+   "name": "Интернет 700 Мбит/с (GPON)",
+   "price": 9000,
+   "kind": "fiber",
+   "speed": 700,
+   "url": "https://ttc.kz/ru/b2c/",
+   "tv": false,
+   "sims": 0,
+   "traffic_gb": null,
+   "notes": [
+    "С контрактом на 3 года — 7 500 ₸/мес",
+    "Аренда роутера 500 ₸/мес",
+    "Цена и способ подключения зависят от адреса"
    ],
    "special": false
   },
