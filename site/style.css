@@ -172,6 +172,7 @@ tbody th { font-weight: 700; }
 
 footer { margin-top: 56px; font-size: 16px; color: var(--muted); line-height: 1.55; max-width: 52em; }
 footer .made { margin-top: 20px; font-size: 19px; color: var(--ink); font-weight: 700; }
+footer .family { font-size: 17px; }
 
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }

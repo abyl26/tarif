@@ -53,7 +53,7 @@ const I18N = {
     total: "Всего тарифов в таблице: {n}",
     foot1: "Цены взяты с сайтов операторов {date} (время Алматы) и обновляются каждый день. У Beeline цены для Алматы, в других регионах они могут отличаться. Перед подключением проверьте условия на сайте оператора.",
     foot2: "Сайт не связан с операторами связи. Значки операторов нарисованы для удобства и не являются их логотипами.",
-    made: "Арзан делает", author: "Абылай",
+    made: "Арзан делает", author: "Абылай", family: "Ещё проект:", zharyk: "Жарық — когда отключат свет на вашей улице в Алматы",
     loadErr: "Не удалось загрузить тарифы. Обновите страницу.",
   },
   kk: {
@@ -109,7 +109,7 @@ const I18N = {
     total: "Кестедегі тарифтер саны: {n}",
     foot1: "Бағалар операторлардың сайттарынан {date} (Алматы уақыты) алынды және күн сайын жаңартылады. Beeline бағалары Алматы үшін, басқа өңірлерде өзгеше болуы мүмкін. Қоспас бұрын шарттарды оператор сайтынан тексеріңіз.",
     foot2: "Сайт байланыс операторларымен байланысты емес. Оператор белгілері ыңғайлы болу үшін салынған, олар операторлардың логотиптері емес.",
-    made: "Арзанды жасаған —", author: "Абылай",
+    made: "Арзанды жасаған —", author: "Абылай", family: "Тағы бір жоба:", zharyk: "Жарық — Алматыда көшеңізде жарық қашан өшеді",
     loadErr: "Тарифтерді жүктеу мүмкін болмады. Бетті жаңартыңыз.",
   },
   en: {
@@ -165,7 +165,7 @@ const I18N = {
     total: "Plans in the table: {n}",
     foot1: "Prices were taken from the operators' websites on {date} (Almaty time) and are updated every day. Beeline prices are for Almaty and may differ in other regions. Check the terms on the operator's website before switching.",
     foot2: "This site is not affiliated with mobile operators. Operator badges are drawn for convenience and are not their logos.",
-    made: "Arzan is made by", author: "Abylai",
+    made: "Arzan is made by", author: "Abylai", family: "Another project:", zharyk: "Zharyq — when the power goes off on your street in Almaty",
     loadErr: "Could not load plans. Please refresh the page.",
   },
 };
